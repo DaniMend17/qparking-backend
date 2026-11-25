@@ -5,6 +5,7 @@ import com.github.danimend17.qparking.parking.ParkingQueryService;
 import com.github.danimend17.qparking.parking.UserParkingService;
 import com.github.danimend17.qparking.parkingrole.ParkingRoleDto;
 import com.github.danimend17.qparking.parkingrole.ParkingRoleQueryService;
+import com.github.danimend17.qparking.parkingrole.internal.specialuser.UserParkingRoleService;
 import com.github.danimend17.qparking.shared.models.PageResult;
 import com.github.danimend17.qparking.user.UserDto;
 import com.github.danimend17.qparking.user.UserService;
@@ -22,12 +23,17 @@ public class ParkingRoleApplicationServiceImpl implements ParkingRoleApplication
     private final UserParkingService userParkingService;
     private final ParkingQueryService parkingQueryService;
     private final ParkingRoleQueryService parkingRoleQueryService;
+    private final UserParkingRoleService userParkingRoleService;
 
     @Override
     public ParkingRoleApplicationDto createParkingRoleApplication(ParkingRoleApplicationRequest applicationRequest) {
         final UserDto user = userService.getUserByPhoneNumber(applicationRequest.phoneNumber());
 
         final ParkingDto parking = parkingQueryService.getParkingByName(applicationRequest.parkingName());
+
+        if (userParkingRoleService.hasAParkingRole(user.userId(), parking.parkingId())) {
+            throw new InvalidParkingRoleAssignment();
+        }
 
         final ParkingRoleDto parkingRole = parkingRoleQueryService
                 .getParkingRoleByName(parking.parkingId(), applicationRequest.roleName());
