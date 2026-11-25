@@ -30,6 +30,10 @@ public class ParkingRoleApplicationServiceImpl implements ParkingRoleApplication
         final ParkingRoleDto parkingRole = parkingRoleQueryService
                 .getParkingRoleByName(parking.parkingId(), applicationRequest.roleName());
 
+        if (parkingRoleApplicationRepository.existsPendingApplication(
+                parking.parkingId(), user.userId(), parkingRole.parkingRoleId())) {
+            throw new DuplicatedParkingRoleApplicationException();
+        }
         final ParkingRoleApplication parkingRoleApplication = ParkingRoleApplication.builder()
                 .parkingId(parking.parkingId())
                 .userId(user.userId())
