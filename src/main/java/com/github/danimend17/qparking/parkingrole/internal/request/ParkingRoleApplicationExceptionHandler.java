@@ -11,15 +11,15 @@ public class ParkingRoleApplicationExceptionHandler {
     @ExceptionHandler(DuplicatedParkingRoleApplicationException.class)
     public ProblemDetail duplicatedApplicationRoleHandler(DuplicatedParkingRoleApplicationException e) {
         final ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
-                "The user already has a pending application for this parking role");
+                e.getMessage());
         problemDetail.setTitle("Duplicated role application error");
         return problemDetail;
     }
 
-    @ExceptionHandler(InvalidParkingRoleAssignment.class)
-    public ProblemDetail invalidParkingRoleAssignmentHandler(InvalidParkingRoleAssignment e) {
+    @ExceptionHandler(InvalidParkingRoleAssignmentException.class)
+    public ProblemDetail invalidParkingRoleAssignmentHandler(InvalidParkingRoleAssignmentException e) {
         final ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
-                "The user already has a role assign in parking");
+                e.getMessage());
         problemDetail.setTitle("Duplicated role application error");
         return problemDetail;
     }
