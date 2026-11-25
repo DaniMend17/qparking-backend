@@ -1,6 +1,6 @@
-package com.github.danimend17.qparking.parkingroles.internal.infrastructure.persistence;
+package com.github.danimend17.qparking.parkingrole.internal.infrastructure.persistence;
 
-import com.github.danimend17.qparking.parkingroles.internal.domain.ParkingRole;
+import com.github.danimend17.qparking.parkingrole.internal.domain.ParkingRole;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

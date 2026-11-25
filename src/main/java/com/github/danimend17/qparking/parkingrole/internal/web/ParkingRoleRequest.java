@@ -1,4 +1,4 @@
-package com.github.danimend17.qparking.parkingroles.internal.web;
+package com.github.danimend17.qparking.parkingrole.internal.web;
 
 import com.github.danimend17.qparking.shared.enums.CommissionRate;
 import jakarta.validation.constraints.*;

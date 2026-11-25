@@ -1,4 +1,4 @@
-package com.github.danimend17.qparking.parkingroles.internal.domain;
+package com.github.danimend17.qparking.parkingrole.internal.domain;
 
 public class DuplicatedParkingRoleNameException extends RuntimeException {
     public DuplicatedParkingRoleNameException(String roleName) {

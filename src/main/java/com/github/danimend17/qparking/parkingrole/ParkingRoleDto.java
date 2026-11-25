@@ -1,4 +1,4 @@
-package com.github.danimend17.qparking.parkingroles;
+package com.github.danimend17.qparking.parkingrole;
 
 import com.github.danimend17.qparking.shared.enums.CommissionRate;
 

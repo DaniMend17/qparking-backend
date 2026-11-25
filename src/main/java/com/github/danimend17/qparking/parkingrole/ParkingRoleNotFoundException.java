@@ -1,4 +1,4 @@
-package com.github.danimend17.qparking.parkingroles;
+package com.github.danimend17.qparking.parkingrole;
 
 public class ParkingRoleNotFoundException extends RuntimeException {
     public ParkingRoleNotFoundException(Long parkingRoleId) {

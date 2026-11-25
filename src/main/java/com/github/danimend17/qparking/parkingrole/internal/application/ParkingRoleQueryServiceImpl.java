@@ -1,11 +1,11 @@
-package com.github.danimend17.qparking.parkingroles.internal.application;
+package com.github.danimend17.qparking.parkingrole.internal.application;
 
 import com.github.danimend17.qparking.parking.UserParkingService;
-import com.github.danimend17.qparking.parkingroles.ParkingRoleDto;
-import com.github.danimend17.qparking.parkingroles.ParkingRoleNotFoundException;
-import com.github.danimend17.qparking.parkingroles.ParkingRoleQueryService;
-import com.github.danimend17.qparking.parkingroles.internal.web.ParkingRoleMapper;
-import com.github.danimend17.qparking.parkingroles.internal.infrastructure.persistence.ParkingRoleRepository;
+import com.github.danimend17.qparking.parkingrole.ParkingRoleDto;
+import com.github.danimend17.qparking.parkingrole.ParkingRoleNotFoundException;
+import com.github.danimend17.qparking.parkingrole.ParkingRoleQueryService;
+import com.github.danimend17.qparking.parkingrole.internal.web.ParkingRoleMapper;
+import com.github.danimend17.qparking.parkingrole.internal.infrastructure.persistence.ParkingRoleRepository;
 import com.github.danimend17.qparking.shared.models.PageResult;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;

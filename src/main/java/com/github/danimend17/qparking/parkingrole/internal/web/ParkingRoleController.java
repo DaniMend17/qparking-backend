@@ -1,9 +1,9 @@
-package com.github.danimend17.qparking.parkingroles.internal.web;
+package com.github.danimend17.qparking.parkingrole.internal.web;
 
 
-import com.github.danimend17.qparking.parkingroles.ParkingRoleDto;
-import com.github.danimend17.qparking.parkingroles.ParkingRoleQueryService;
-import com.github.danimend17.qparking.parkingroles.internal.application.ParkingRoleCommandService;
+import com.github.danimend17.qparking.parkingrole.ParkingRoleDto;
+import com.github.danimend17.qparking.parkingrole.ParkingRoleQueryService;
+import com.github.danimend17.qparking.parkingrole.internal.application.ParkingRoleCommandService;
 import com.github.danimend17.qparking.shared.models.PageResult;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
