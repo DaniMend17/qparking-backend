@@ -1,8 +1,7 @@
 package com.github.danimend17.qparking.parkingrole.internal.request;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDateTime;
 
@@ -10,6 +9,9 @@ import java.time.LocalDateTime;
 @Table(name = "parking_role_applications")
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class ParkingRoleApplication {
 
     @Id
