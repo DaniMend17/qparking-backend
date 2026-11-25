@@ -1,4 +1,4 @@
-package com.github.danimend17.qparking.accessreader.internal.domain.entries;
+package com.github.danimend17.qparking.parkingaccess.internal;
 
 import jakarta.persistence.*;
 import lombok.Getter;
