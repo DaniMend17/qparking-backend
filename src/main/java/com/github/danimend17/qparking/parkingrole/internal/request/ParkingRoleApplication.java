@@ -50,5 +50,13 @@ public class ParkingRoleApplication {
         updatedAt = LocalDateTime.now();
     }
 
+    public void approveRoleApplication() {
+        this.applicationStatus = RoleApplicationStatus.ACCEPTED;
+    }
+
+    public void denyRoleApplication() {
+        this.applicationStatus = RoleApplicationStatus.DENIED;
+    }
+
 
 }
