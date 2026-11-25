@@ -40,6 +40,7 @@ public class ParkingRoleApplication {
     public void prePersist() {
         if (createdAt == null) createdAt = LocalDateTime.now();
         if (updatedAt == null) updatedAt = LocalDateTime.now();
+        applicationStatus = RoleApplicationStatus.PENDING;
     }
 
     @PreUpdate
