@@ -1,4 +1,4 @@
-package com.github.danimend17.qparking.parkingrole;
+package com.github.danimend17.qparking.parkingrole.internal.request;
 
 public record ParkingRoleApplicationDto(
         Long applicationId,

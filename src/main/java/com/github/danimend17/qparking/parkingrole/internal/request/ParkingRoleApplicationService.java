@@ -1,7 +1,5 @@
-package com.github.danimend17.qparking.parkingrole.internal.application;
+package com.github.danimend17.qparking.parkingrole.internal.request;
 
-import com.github.danimend17.qparking.parkingrole.ParkingRoleApplicationDto;
-import com.github.danimend17.qparking.parkingrole.internal.web.ParkingRoleApplicationRequest;
 import com.github.danimend17.qparking.shared.models.PageResult;
 
 public interface ParkingRoleApplicationService {

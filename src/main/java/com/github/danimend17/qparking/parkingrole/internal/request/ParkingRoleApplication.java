@@ -1,4 +1,4 @@
-package com.github.danimend17.qparking.parkingrole.internal.domain;
+package com.github.danimend17.qparking.parkingrole.internal.request;
 
 import jakarta.persistence.*;
 import lombok.Getter;
