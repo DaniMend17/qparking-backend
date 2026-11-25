@@ -2,6 +2,7 @@ package com.github.danimend17.qparking.parkingrole.internal.request;
 
 import com.github.danimend17.qparking.parking.ParkingDto;
 import com.github.danimend17.qparking.parking.ParkingQueryService;
+import com.github.danimend17.qparking.parking.UserParkingService;
 import com.github.danimend17.qparking.parkingrole.ParkingRoleDto;
 import com.github.danimend17.qparking.parkingrole.ParkingRoleQueryService;
 import com.github.danimend17.qparking.shared.models.PageResult;
@@ -18,6 +19,7 @@ public class ParkingRoleApplicationServiceImpl implements ParkingRoleApplication
 
     private final ParkingRoleApplicationRepository parkingRoleApplicationRepository;
     private final UserService userService;
+    private final UserParkingService userParkingService;
     private final ParkingQueryService parkingQueryService;
     private final ParkingRoleQueryService parkingRoleQueryService;
 
@@ -46,11 +48,16 @@ public class ParkingRoleApplicationServiceImpl implements ParkingRoleApplication
     }
 
     @Override
-    public void approveParkingRoleApplication() {
-
+    public void approveParkingRoleApplication(Long applicationId) {
+        final Long userParkingId = userParkingService.getUserParkingId();
+        final ParkingRoleApplication roleApplication = parkingRoleApplicationRepository
+                .findByApplicationIdAndParkingId(applicationId, userParkingId)
+                .orElseThrow(ParkingRoleApplicationNotFoundException::new);
+        roleApplication.approveRoleApplication();
     }
 
     @Override
+    @Transactional(readOnly = true)
     public PageResult<ParkingRoleApplicationDto> getParkingRoleApplications() {
         return null;
     }
