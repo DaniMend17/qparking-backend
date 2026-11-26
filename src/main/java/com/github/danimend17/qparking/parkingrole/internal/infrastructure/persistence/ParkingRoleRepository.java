@@ -1,5 +1,6 @@
 package com.github.danimend17.qparking.parkingrole.internal.infrastructure.persistence;
 
+import com.github.danimend17.qparking.parkingrole.ParkingRoleSummaryDto;
 import com.github.danimend17.qparking.parkingrole.internal.domain.ParkingRole;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -33,10 +34,12 @@ public interface ParkingRoleRepository extends JpaRepository<ParkingRole, Long> 
     Optional<ParkingRole> findByParkingIdAndRoleName(Long parkingId, String roleName);
 
     @Query("""
-                SELECT pr.roleName
-                FROM ParkingRole pr
+                SELECT new com.github.danimend17.qparking.parkingrole.ParkingRoleSummaryDto(
+                    pr.parkingRoleId,
+                    pr.roleName
+                ) FROM ParkingRole pr
                 WHERE pr.parkingRoleId IN :parkingRoleIds
             """)
-    List<String> findAllParkingRoleNamesWithIds(Collection<Long> parkingRoleIds);
+    List<ParkingRoleSummaryDto> findAllParkingRoleNamesWithIds(Collection<Long> parkingRoleIds);
 
 }
