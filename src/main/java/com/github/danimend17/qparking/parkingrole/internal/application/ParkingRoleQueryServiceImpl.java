@@ -76,7 +76,7 @@ public class ParkingRoleQueryServiceImpl implements ParkingRoleQueryService {
     public ParkingRoleDto getParkingRoleByName(Long parkingId, String roleName) {
         return parkingRoleRepository.findByParkingIdAndRoleName(parkingId, roleName)
                 .map(mapper::fromModelToDto)
-                .orElseThrow();
+                .orElseThrow(() -> new ParkingRoleNotFoundException(roleName));
     }
 
     @Override
