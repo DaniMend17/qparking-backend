@@ -12,11 +12,12 @@ public record ParkingRoleApplicationRequest(
 
         @NotBlank(message = "Phone number is mandatory")
         @Size(min = 10, max = 10, message = "Phone number length must be 10 numbers")
-        @Pattern(regexp = "^[0-9]{10}$", message = "Invalid phone number format")
+        @Pattern(regexp = "^[0-9]*$", message = "Invalid phone number format")
         String phoneNumber,
 
-        @NotBlank(message = "Role name is mandatory")
-        @Size(max = 10, message = "Role name size must be less or equal to 10 characters")
+        @NotBlank(message = "Role name value is mandatory")
+        @Pattern(regexp = "^[a-zA-Z0-9 ]*$", message = "Role name contains invalid characters")
+        @Size(min = 4, max = 50, message = "Role name length must be between 4 and 50 characters")
         String roleName
 ) {
 }
