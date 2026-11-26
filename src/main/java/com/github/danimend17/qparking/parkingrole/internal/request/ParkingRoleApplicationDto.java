@@ -4,6 +4,7 @@ public record ParkingRoleApplicationDto(
         Long applicationId,
         String username,
         String phoneNumber,
-        String parkingRoleName
+        String parkingRoleName,
+        RoleApplicationStatus applicationStatus
 ) {
 }

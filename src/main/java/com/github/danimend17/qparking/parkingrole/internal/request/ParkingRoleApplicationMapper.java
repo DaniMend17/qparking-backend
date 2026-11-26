@@ -16,7 +16,8 @@ public class ParkingRoleApplicationMapper {
                 application.getApplicationId(),
                 user.firstName() + " " + user.lastName(),
                 user.phoneNumber(),
-                parkingRole.roleName()
+                parkingRole.roleName(),
+                application.getApplicationStatus()
         );
     }
 }

@@ -92,7 +92,8 @@ public class UserParkingRoleApplicationServiceImpl implements UserParkingRoleApp
                             application.getApplicationId(),
                             userSummaryDto.username(),
                             userSummaryDto.phoneNumber(),
-                            parkingRoleSummaryDto.parkingRoleName()
+                            parkingRoleSummaryDto.parkingRoleName(),
+                            application.getApplicationStatus()
                     );
                 })
                 .toList();
