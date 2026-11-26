@@ -9,11 +9,14 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class AssignUserParkingRoleEventListener {
 
-    private final ParkingUserRepository parkingUserRepository;
+    private final UserParkingRoleService userParkingRoleService;
 
     @EventListener
-
     public void onUserParkingRoleAssigned(AssignUserParkingRoleEvent event) {
-
+        userParkingRoleService.assignUserParkingRole(
+                event.userId(),
+                event.parkingId(),
+                event.parkingRoleId()
+        );
     }
 }
