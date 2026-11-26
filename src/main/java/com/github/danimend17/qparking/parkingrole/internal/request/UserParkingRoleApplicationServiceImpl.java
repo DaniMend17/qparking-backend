@@ -8,6 +8,7 @@ import com.github.danimend17.qparking.shared.models.PageResult;
 import com.github.danimend17.qparking.user.UserService;
 import com.github.danimend17.qparking.user.UserSummaryDto;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -29,6 +30,7 @@ public class UserParkingRoleApplicationServiceImpl implements UserParkingRoleApp
     private final UserParkingRoleService userParkingRoleService;
     private final UserService userService;
     private final ParkingRoleQueryService parkingRoleQueryService;
+    private final ApplicationEventPublisher eventPublisher;
     private static final int PAGE_SIZE = 10;
 
     @Override
@@ -42,7 +44,13 @@ public class UserParkingRoleApplicationServiceImpl implements UserParkingRoleApp
             throw new InvalidParkingRoleAssignmentException();
         }
         roleApplication.approveRoleApplication();
-        parkingRoleApplicationRepository.save(roleApplication);
+        final ParkingRoleApplication acceptedApplication = parkingRoleApplicationRepository.save(roleApplication);
+
+        eventPublisher.publishEvent(new AssignUserParkingRoleEvent(
+                acceptedApplication.getUserId(),
+                acceptedApplication.getParkingId(),
+                acceptedApplication.getParkingRoleId()
+        ));
     }
 
     @Override
