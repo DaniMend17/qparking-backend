@@ -24,4 +24,12 @@ public class ParkingRoleApplicationExceptionHandler {
         return problemDetail;
     }
 
+    @ExceptionHandler(ParkingRoleApplicationNotFoundException.class)
+    public ProblemDetail parkingRoleApplicationNotFoundHandler(ParkingRoleApplicationNotFoundException e) {
+        final ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
+                e.getMessage());
+        problemDetail.setTitle("Parking role application not found error");
+        return problemDetail;
+    }
+
 }
