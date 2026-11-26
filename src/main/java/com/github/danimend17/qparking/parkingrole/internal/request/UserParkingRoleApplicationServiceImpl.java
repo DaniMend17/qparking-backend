@@ -42,6 +42,7 @@ public class UserParkingRoleApplicationServiceImpl implements UserParkingRoleApp
             throw new InvalidParkingRoleAssignmentException();
         }
         roleApplication.approveRoleApplication();
+        parkingRoleApplicationRepository.save(roleApplication);
     }
 
     @Override
@@ -62,7 +63,7 @@ public class UserParkingRoleApplicationServiceImpl implements UserParkingRoleApp
                 .collect(Collectors.toSet());
 
         final Set<Long> parkingRoleIds = parkingRoleApplications.getContent().stream()
-                .map(ParkingRoleApplication::getUserId)
+                .map(ParkingRoleApplication::getParkingRoleId)
                 .collect(Collectors.toSet());
 
         final Map<Long, UserSummaryDto> usersById = userService.getAllSummariesWithIds(userIds).stream()
