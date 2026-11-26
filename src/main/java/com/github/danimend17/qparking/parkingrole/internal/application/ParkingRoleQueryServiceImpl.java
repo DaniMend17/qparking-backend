@@ -4,6 +4,7 @@ import com.github.danimend17.qparking.parking.UserParkingService;
 import com.github.danimend17.qparking.parkingrole.ParkingRoleDto;
 import com.github.danimend17.qparking.parkingrole.ParkingRoleNotFoundException;
 import com.github.danimend17.qparking.parkingrole.ParkingRoleQueryService;
+import com.github.danimend17.qparking.parkingrole.ParkingRoleSummaryDto;
 import com.github.danimend17.qparking.parkingrole.internal.web.ParkingRoleMapper;
 import com.github.danimend17.qparking.parkingrole.internal.infrastructure.persistence.ParkingRoleRepository;
 import com.github.danimend17.qparking.shared.models.PageResult;
@@ -79,7 +80,7 @@ public class ParkingRoleQueryServiceImpl implements ParkingRoleQueryService {
     }
 
     @Override
-    public List<String> getAllParkingRoleNamesWithIds(Collection<Long> parkingRoleIds) {
+    public List<ParkingRoleSummaryDto> getAllParkingRoleNamesWithIds(Collection<Long> parkingRoleIds) {
         return parkingRoleRepository.findAllParkingRoleNamesWithIds(parkingRoleIds);
     }
 }
