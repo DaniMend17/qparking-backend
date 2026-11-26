@@ -3,7 +3,6 @@ package com.github.danimend17.qparking.parkingrole.internal.request;
 import com.github.danimend17.qparking.parking.UserParkingService;
 import com.github.danimend17.qparking.parkingrole.ParkingRoleQueryService;
 import com.github.danimend17.qparking.parkingrole.ParkingRoleSummaryDto;
-import com.github.danimend17.qparking.parkingrole.internal.specialuser.UserParkingRoleService;
 import com.github.danimend17.qparking.shared.models.PageResult;
 import com.github.danimend17.qparking.user.UserService;
 import com.github.danimend17.qparking.user.UserSummaryDto;
@@ -27,7 +26,6 @@ public class UserParkingRoleApplicationServiceImpl implements UserParkingRoleApp
 
     private final ParkingRoleApplicationRepository parkingRoleApplicationRepository;
     private final UserParkingService userParkingService;
-    private final UserParkingRoleService userParkingRoleService;
     private final UserService userService;
     private final ParkingRoleQueryService parkingRoleQueryService;
     private final ApplicationEventPublisher eventPublisher;
@@ -37,12 +35,9 @@ public class UserParkingRoleApplicationServiceImpl implements UserParkingRoleApp
     public void approveParkingRoleApplication(Long applicationId) {
         final Long userParkingId = userParkingService.getUserParkingId();
         final ParkingRoleApplication roleApplication = parkingRoleApplicationRepository
-                .findByApplicationIdAndParkingId(applicationId, userParkingId)
+                .findPendingApplication(applicationId, userParkingId)
                 .orElseThrow(ParkingRoleApplicationNotFoundException::new);
 
-        if (userParkingRoleService.hasAParkingRole(roleApplication.getUserId(), userParkingId)) {
-            throw new InvalidParkingRoleAssignmentException();
-        }
         roleApplication.approveRoleApplication();
         final ParkingRoleApplication acceptedApplication = parkingRoleApplicationRepository.save(roleApplication);
 
@@ -55,7 +50,13 @@ public class UserParkingRoleApplicationServiceImpl implements UserParkingRoleApp
 
     @Override
     public void denyParkingRoleApplication(Long applicationId) {
+        final Long userParkingId = userParkingService.getUserParkingId();
+        final ParkingRoleApplication roleApplication = parkingRoleApplicationRepository
+                .findPendingApplication(applicationId, userParkingId)
+                .orElseThrow(ParkingRoleApplicationNotFoundException::new);
 
+        roleApplication.denyRoleApplication();
+        parkingRoleApplicationRepository.save(roleApplication);
     }
 
     @Override
