@@ -29,6 +29,12 @@ public class ParkingRoleApplicationController {
         return ResponseEntity.noContent().build();
     }
 
+    @PatchMapping("deny/{id}")
+    public ResponseEntity<?> denyRoleApplication(@PathVariable Long id) {
+        userParkingRoleApplicationService.denyParkingRoleApplication(id);
+        return ResponseEntity.noContent().build();
+    }
+
     @GetMapping
     public ResponseEntity<PageResult<ParkingRoleApplicationDto>> getUserParkingRoleApplications(
             @RequestParam(required = false, defaultValue = "0") int pageNumber
