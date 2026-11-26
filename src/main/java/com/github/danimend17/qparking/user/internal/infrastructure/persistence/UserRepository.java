@@ -22,6 +22,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     @Query("""
                 SELECT DISTINCT new com.github.danimend17.qparking.user.UserSummaryDto(
+                    u.userId,
                     CONCAT(u.firstName, ' ', u.lastName),
                     u.phoneNumber
                 ) FROM User u
