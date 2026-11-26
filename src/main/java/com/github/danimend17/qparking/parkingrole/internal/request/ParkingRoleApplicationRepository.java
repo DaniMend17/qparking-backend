@@ -24,7 +24,16 @@ public interface ParkingRoleApplicationRepository extends JpaRepository<ParkingR
             @Param("parkingRoleId") Long parkingRoleId
     );
 
-    Optional<ParkingRoleApplication> findByApplicationIdAndParkingId(Long applicationId, Long parkingId);
+    @Query("""
+                FROM ParkingRoleApplication p
+                WHERE p.applicationId = :applicationId
+                    AND p.parkingId = :parkingId
+                    AND p.applicationStatus = PENDING
+            """)
+    Optional<ParkingRoleApplication> findPendingApplication(
+            @Param("applicationId") Long applicationId,
+            @Param("parkingId") Long parkingId
+    );
 
     Page<ParkingRoleApplication> findAllByParkingId(Long parkingId, Pageable pageable);
 
