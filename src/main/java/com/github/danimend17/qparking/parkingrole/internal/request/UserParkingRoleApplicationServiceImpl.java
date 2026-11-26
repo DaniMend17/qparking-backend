@@ -40,10 +40,6 @@ public class UserParkingRoleApplicationServiceImpl implements UserParkingRoleApp
     @Override
     @Transactional(readOnly = true)
     public PageResult<ParkingRoleApplicationDto> getParkingRoleApplications(int pageNumber) {
-        parkingRoleApplicationRepository
-                .findAllByParkingId(
-                        userParkingService.getUserParkingId(),
-                        PageRequest.of(pageNumber, PAGE_SIZE, Sort.by("createdAt").ascending())
-                ).map(application -> );
+        return null;
     }
 }
