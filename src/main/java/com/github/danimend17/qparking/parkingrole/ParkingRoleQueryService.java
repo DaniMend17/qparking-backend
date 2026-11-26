@@ -19,6 +19,6 @@ public interface ParkingRoleQueryService {
 
     ParkingRoleDto getParkingRoleByName(Long parkingId, String roleName);
 
-    List<String> getAllParkingRoleNamesWithIds(Collection<Long> parkingRoleIds);
+    List<ParkingRoleSummaryDto> getAllParkingRoleNamesWithIds(Collection<Long> parkingRoleIds);
 
 }
