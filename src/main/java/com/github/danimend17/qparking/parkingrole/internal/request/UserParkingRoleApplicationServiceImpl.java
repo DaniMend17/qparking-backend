@@ -41,7 +41,7 @@ public class UserParkingRoleApplicationServiceImpl implements UserParkingRoleApp
         roleApplication.approveRoleApplication();
         final ParkingRoleApplication acceptedApplication = parkingRoleApplicationRepository.save(roleApplication);
 
-        eventPublisher.publishEvent(new AssignUserParkingRoleEvent(
+        eventPublisher.publishEvent(new ParkingRoleApplicationApprovedEvent(
                 acceptedApplication.getUserId(),
                 acceptedApplication.getParkingId(),
                 acceptedApplication.getParkingRoleId()
