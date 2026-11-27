@@ -1,8 +1,13 @@
-package com.github.danimend17.qparking.parkingroleapplication.request;
+package com.github.danimend17.qparking.parkingroleapplication.internal.application;
 
 import com.github.danimend17.qparking.parking.UserParkingService;
 import com.github.danimend17.qparking.parkingrole.ParkingRoleQueryService;
 import com.github.danimend17.qparking.parkingrole.ParkingRoleSummaryDto;
+import com.github.danimend17.qparking.parkingroleapplication.ParkingRoleApplicationApprovedEvent;
+import com.github.danimend17.qparking.parkingroleapplication.internal.domain.ParkingRoleApplication;
+import com.github.danimend17.qparking.parkingroleapplication.internal.domain.ParkingRoleApplicationNotFoundException;
+import com.github.danimend17.qparking.parkingroleapplication.internal.infrastructure.persistence.ParkingRoleApplicationRepository;
+import com.github.danimend17.qparking.parkingroleapplication.internal.web.ParkingRoleApplicationDto;
 import com.github.danimend17.qparking.shared.models.PageResult;
 import com.github.danimend17.qparking.user.UserService;
 import com.github.danimend17.qparking.user.UserSummaryDto;

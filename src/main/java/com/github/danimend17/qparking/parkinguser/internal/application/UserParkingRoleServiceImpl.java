@@ -1,5 +1,8 @@
-package com.github.danimend17.qparking.parkingrole.internal.specialuser;
+package com.github.danimend17.qparking.parkinguser.internal.application;
 
+import com.github.danimend17.qparking.parkinguser.UserParkingRoleService;
+import com.github.danimend17.qparking.parkinguser.internal.domain.ParkingUser;
+import com.github.danimend17.qparking.parkinguser.internal.infrastructure.persistence.ParkingUserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

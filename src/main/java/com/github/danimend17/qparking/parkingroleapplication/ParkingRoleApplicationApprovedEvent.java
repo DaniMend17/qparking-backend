@@ -1,4 +1,4 @@
-package com.github.danimend17.qparking.parkingroleapplication.request;
+package com.github.danimend17.qparking.parkingroleapplication;
 
 public record ParkingRoleApplicationApprovedEvent(
         Long userId,

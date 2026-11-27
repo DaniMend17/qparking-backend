@@ -1,10 +1,17 @@
-package com.github.danimend17.qparking.parkingroleapplication.request;
+package com.github.danimend17.qparking.parkingroleapplication.internal.application;
 
 import com.github.danimend17.qparking.parking.ParkingDto;
 import com.github.danimend17.qparking.parking.ParkingQueryService;
 import com.github.danimend17.qparking.parkingrole.ParkingRoleDto;
 import com.github.danimend17.qparking.parkingrole.ParkingRoleQueryService;
-import com.github.danimend17.qparking.parkingrole.internal.specialuser.UserParkingRoleService;
+import com.github.danimend17.qparking.parkinguser.UserParkingRoleService;
+import com.github.danimend17.qparking.parkingroleapplication.internal.domain.DuplicatedParkingRoleApplicationException;
+import com.github.danimend17.qparking.parkingroleapplication.internal.domain.InvalidParkingRoleAssignmentException;
+import com.github.danimend17.qparking.parkingroleapplication.internal.domain.ParkingRoleApplication;
+import com.github.danimend17.qparking.parkingroleapplication.internal.infrastructure.persistence.ParkingRoleApplicationRepository;
+import com.github.danimend17.qparking.parkingroleapplication.internal.web.ParkingRoleApplicationDto;
+import com.github.danimend17.qparking.parkingroleapplication.internal.web.ParkingRoleApplicationMapper;
+import com.github.danimend17.qparking.parkingroleapplication.internal.web.ParkingRoleApplicationRequest;
 import com.github.danimend17.qparking.user.UserDto;
 import com.github.danimend17.qparking.user.UserService;
 import lombok.RequiredArgsConstructor;

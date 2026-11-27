@@ -1,5 +1,7 @@
-package com.github.danimend17.qparking.parkingroleapplication.request;
+package com.github.danimend17.qparking.parkingroleapplication.internal.web;
 
+import com.github.danimend17.qparking.parkingroleapplication.internal.application.CreateParkingRoleApplicationService;
+import com.github.danimend17.qparking.parkingroleapplication.internal.application.UserParkingRoleApplicationService;
 import com.github.danimend17.qparking.shared.models.PageResult;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

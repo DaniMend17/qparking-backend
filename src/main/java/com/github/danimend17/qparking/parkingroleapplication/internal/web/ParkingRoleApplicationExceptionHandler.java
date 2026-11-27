@@ -1,5 +1,8 @@
-package com.github.danimend17.qparking.parkingroleapplication.request;
+package com.github.danimend17.qparking.parkingroleapplication.internal.web;
 
+import com.github.danimend17.qparking.parkingroleapplication.internal.domain.DuplicatedParkingRoleApplicationException;
+import com.github.danimend17.qparking.parkingroleapplication.internal.domain.InvalidParkingRoleAssignmentException;
+import com.github.danimend17.qparking.parkingroleapplication.internal.domain.ParkingRoleApplicationNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
