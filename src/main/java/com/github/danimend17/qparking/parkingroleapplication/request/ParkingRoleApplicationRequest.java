@@ -1,4 +1,4 @@
-package com.github.danimend17.qparking.parkingrole.internal.request;
+package com.github.danimend17.qparking.parkingroleapplication.request;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;

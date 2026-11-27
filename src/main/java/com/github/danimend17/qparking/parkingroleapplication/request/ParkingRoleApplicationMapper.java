@@ -1,4 +1,4 @@
-package com.github.danimend17.qparking.parkingrole.internal.request;
+package com.github.danimend17.qparking.parkingroleapplication.request;
 
 import com.github.danimend17.qparking.parkingrole.ParkingRoleDto;
 import com.github.danimend17.qparking.user.UserDto;
