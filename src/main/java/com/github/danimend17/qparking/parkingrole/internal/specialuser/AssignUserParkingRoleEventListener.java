@@ -12,7 +12,7 @@ public class AssignUserParkingRoleEventListener {
     private final UserParkingRoleService userParkingRoleService;
 
     @EventListener
-    public void onUserParkingRoleAssigned(ParkingRoleApplicationApprovedEvent event) {
+    public void onParkingRoleApplicationApproved(ParkingRoleApplicationApprovedEvent event) {
         userParkingRoleService.assignUserParkingRole(
                 event.userId(),
                 event.parkingId(),
