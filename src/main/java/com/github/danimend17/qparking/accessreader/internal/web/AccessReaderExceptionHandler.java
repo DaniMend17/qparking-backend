@@ -1,7 +1,7 @@
 package com.github.danimend17.qparking.accessreader.internal.web;
 
 import com.github.danimend17.qparking.accessreader.internal.domain.DuplicatedReaderNameException;
-import com.github.danimend17.qparking.accessreader.internal.domain.ReaderNotFoundException;
+import com.github.danimend17.qparking.accessreader.ReaderNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
