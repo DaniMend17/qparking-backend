@@ -1,5 +1,7 @@
 package com.github.danimend17.qparking.parkingaccess.internal;
 
 public interface PhoneNumberAccessService {
-    void registerParkingAccess(PhoneNumberAccessRequest phoneNumberRequest);
+    ParkingAccessResponse registerParkingAccess(Long readerId, PhoneNumberAccessRequest phoneNumberRequest);
+
+    void registerParkingExit(Long readerId, PhoneNumberAccessRequest phoneNumberRequest);
 }
