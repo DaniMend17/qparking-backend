@@ -1,6 +1,6 @@
 package com.github.danimend17.qparking.parkinguser.internal.application;
 
-import com.github.danimend17.qparking.parkinguser.UserParkingRoleService;
+import com.github.danimend17.qparking.parkinguser.ParkingUserService;
 import com.github.danimend17.qparking.parkinguser.internal.domain.ParkingUser;
 import com.github.danimend17.qparking.parkinguser.internal.infrastructure.persistence.ParkingUserRepository;
 import lombok.RequiredArgsConstructor;
@@ -10,7 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @Transactional
 @RequiredArgsConstructor
-public class UserParkingRoleServiceImpl implements UserParkingRoleService {
+public class ParkingUserServiceImpl implements ParkingUserService {
 
     private final ParkingUserRepository parkingUserRepository;
 

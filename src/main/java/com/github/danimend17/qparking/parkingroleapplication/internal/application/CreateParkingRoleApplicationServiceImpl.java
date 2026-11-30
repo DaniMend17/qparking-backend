@@ -4,7 +4,7 @@ import com.github.danimend17.qparking.parking.ParkingDto;
 import com.github.danimend17.qparking.parking.ParkingQueryService;
 import com.github.danimend17.qparking.parkingrole.ParkingRoleDto;
 import com.github.danimend17.qparking.parkingrole.ParkingRoleQueryService;
-import com.github.danimend17.qparking.parkinguser.UserParkingRoleService;
+import com.github.danimend17.qparking.parkinguser.ParkingUserService;
 import com.github.danimend17.qparking.parkingroleapplication.internal.domain.DuplicatedParkingRoleApplicationException;
 import com.github.danimend17.qparking.parkingroleapplication.internal.domain.InvalidParkingRoleAssignmentException;
 import com.github.danimend17.qparking.parkingroleapplication.internal.domain.ParkingRoleApplication;
@@ -27,7 +27,7 @@ public class CreateParkingRoleApplicationServiceImpl implements CreateParkingRol
     private final UserService userService;
     private final ParkingQueryService parkingQueryService;
     private final ParkingRoleQueryService parkingRoleQueryService;
-    private final UserParkingRoleService userParkingRoleService;
+    private final ParkingUserService parkingUserService;
 
     @Override
     public ParkingRoleApplicationDto createParkingRoleApplication(ParkingRoleApplicationRequest applicationRequest) {
@@ -35,7 +35,7 @@ public class CreateParkingRoleApplicationServiceImpl implements CreateParkingRol
 
         final ParkingDto parking = parkingQueryService.getParkingByName(applicationRequest.parkingName());
 
-        if (userParkingRoleService.hasAParkingRole(user.userId(), parking.parkingId())) {
+        if (parkingUserService.hasAParkingRole(user.userId(), parking.parkingId())) {
             throw new InvalidParkingRoleAssignmentException();
         }
 
