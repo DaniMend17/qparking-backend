@@ -2,5 +2,12 @@ package com.github.danimend17.qparking.parkingaccess.internal;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.Optional;
+
 public interface ActiveEntryRepository extends JpaRepository<ActiveEntry, Long> {
+
+    boolean existsByUserIdAndReaderId(Long userId, Long readerId);
+
+    Optional<ActiveEntry> findByUserIdAndReaderId(Long userId, Long readerId);
+
 }
