@@ -6,4 +6,6 @@ public interface AccessReaderQueryService {
 
     PageResult<AccessReaderDto> getParkingReaders(int pageNumber);
 
+    AccessReaderDto getParkingReader(Long readerId, Long parkingId);
+
 }
