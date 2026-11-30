@@ -2,7 +2,7 @@ package com.github.danimend17.qparking;
 
 import com.github.danimend17.qparking.parking.ParkingNotFoundException;
 import com.github.danimend17.qparking.parking.ParkingNotFoundForUserException;
-import com.github.danimend17.qparking.parkingroles.ParkingRoleNotFoundException;
+import com.github.danimend17.qparking.parkingrole.ParkingRoleNotFoundException;
 import com.github.danimend17.qparking.role.RoleNameNotFoundException;
 import com.github.danimend17.qparking.role.RoleNotFoundException;
 import com.github.danimend17.qparking.user.UserNotFoundException;

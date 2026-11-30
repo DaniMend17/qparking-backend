@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Collection;
 import java.util.List;
 
 @Service
@@ -50,5 +51,9 @@ class UserServiceImpl implements UserService {
                 .orElseThrow(UserNotFoundException::new);
     }
 
+    @Override
+    public List<UserSummaryDto> getAllSummariesWithIds(Collection<Long> userIds) {
+        return userRepository.findSummariesByUserIds(userIds);
+    }
 
 }
