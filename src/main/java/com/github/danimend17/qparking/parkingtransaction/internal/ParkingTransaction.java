@@ -1,12 +1,18 @@
 package com.github.danimend17.qparking.parkingtransaction.internal;
 
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "parking_transactions")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class ParkingTransaction {
 
     @Id
