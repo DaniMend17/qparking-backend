@@ -4,9 +4,9 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public record ParkingCheckoutSummaryDto(
-        LocalDateTime firstScanTime,
-        LocalDateTime lastScanTime,
-        Long accessDuration,
+        LocalDateTime entryTime,
+        LocalDateTime exitTime,
+        Long stayDurationInSeconds,
         BigDecimal commissionValue
 ) {
 }
