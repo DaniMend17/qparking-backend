@@ -14,13 +14,14 @@ public class ParkingTransactionServiceImpl implements ParkingTransactionService 
     private final ParkingTransactionRepository parkingTransactionRepository;
 
     @Override
-    public void addParkingTransaction(ParkingTransactionDto parkingTransactionDto) {
-        parkingTransactionRepository.save(
+    public Long addParkingTransaction(ParkingTransactionDto parkingTransactionDto) {
+        final ParkingTransaction savedTransaction = parkingTransactionRepository.save(
                 ParkingTransaction.builder()
                         .parkingId(parkingTransactionDto.parkingId())
                         .userId(parkingTransactionDto.userId())
                         .transactionValue(parkingTransactionDto.transactionValue())
                         .build()
         );
+        return savedTransaction.getTransactionId();
     }
 }
