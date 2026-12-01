@@ -6,11 +6,11 @@ import com.github.danimend17.qparking.accessreader.AccessReaderDto;
 import com.github.danimend17.qparking.accessreader.AccessReaderQueryService;
 import com.github.danimend17.qparking.parking.ParkingDto;
 import com.github.danimend17.qparking.parking.UserParkingService;
+import com.github.danimend17.qparking.parkingaccess.internal.ActiveEntryDto;
 import com.github.danimend17.qparking.parkingaccess.internal.ParkingCheckoutService;
-import com.github.danimend17.qparking.parkingaccess.internal.ParkingCheckoutSummaryDto;
+import com.github.danimend17.qparking.parkingaccess.internal.ParkingCheckoutResponse;
 import com.github.danimend17.qparking.parkingaccess.internal.PhoneNumberAccessRequest;
-import com.github.danimend17.qparking.parkingaccess.internal.domain.ActiveEntry;
-import com.github.danimend17.qparking.parkingaccess.internal.domain.ActiveParkingEntryNotFoundException;
+import com.github.danimend17.qparking.parkingaccess.internal.domain.InvalidParkingAccessException;
 import com.github.danimend17.qparking.parkingaccess.internal.infrastructure.persistence.ActiveEntryRepository;
 import com.github.danimend17.qparking.parkingtransaction.ParkingTransactionDto;
 import com.github.danimend17.qparking.parkingtransaction.ParkingTransactionService;
@@ -42,21 +42,25 @@ public class ParkingCheckoutServiceImpl implements ParkingCheckoutService {
     private final ParkingUserService parkingUserService;
     private final ParkingTransactionService parkingTransactionService;
     private final UserParkingAccessHistoryService userParkingAccessHistoryService;
+    private final ParkingEntryQueryService parkingEntryQueryService;
 
     @Override
-    public ParkingCheckoutSummaryDto checkout(Long readerId, PhoneNumberAccessRequest phoneNumberRequest) {
+    public ParkingCheckoutResponse checkout(Long readerId, PhoneNumberAccessRequest phoneNumberRequest) {
         final ParkingDto parking = userParkingService.getUserParking();
         final AccessReaderDto exitReader = accessReaderQueryService.getParkingReader(readerId, parking.parkingId());
+        if (exitReader.isEntry()) {
+            throw new InvalidParkingAccessException("Parking exit is not allowed on an access reader.");
+        }
         final UserDto user = userService.getUserByPhoneNumber(phoneNumberRequest.phoneNumber());
 
-        final ActiveEntry activeEntry = activeEntryRepository.findByUserIdAndReaderId(user.userId(), readerId)
-                .orElseThrow(() -> new ActiveParkingEntryNotFoundException(user.userId(), parking.parkingId()));
+        final ActiveEntryDto activeEntry = parkingEntryQueryService
+                .getUserActiveEntry(user.userId(), parking.parkingId());
 
         final Optional<ParkingUserSummaryDto> parkingUserSummary = parkingUserService
                 .getParkingUserSummary(user.userId(), parking.parkingId());
 
         final LocalDateTime exitTime = LocalDateTime.now();
-        final Duration stayDuration = Duration.between(activeEntry.getScanTime(), exitTime);
+        final Duration stayDuration = Duration.between(activeEntry.scanTime(), exitTime);
 
         final BigDecimal commissionValue = parkingUserSummary
                 .map(parkingUser ->
@@ -77,28 +81,26 @@ public class ParkingCheckoutServiceImpl implements ParkingCheckoutService {
                 user.userId(),
                 commissionValue
         ));
-        final AccessReaderDto entryReader = accessReaderQueryService
-                .getParkingReader(activeEntry.getReaderId(), parking.parkingId());
 
         final UserParkingAccessHistoryDto userParkingAccessHistoryDto = new UserParkingAccessHistoryDto(
                 user.userId(),
                 parkingTransactionId,
-                entryReader.accessName(),
+                activeEntry.readerName(),
                 exitReader.accessName(),
-                activeEntry.getScanTime(),
+                activeEntry.scanTime(),
                 exitTime,
                 stayDuration.getSeconds()
         );
         userParkingAccessHistoryService.registerUserParkingAccessHistory(userParkingAccessHistoryDto);
 
-        final ParkingCheckoutSummaryDto parkingCheckoutSummaryDto = new ParkingCheckoutSummaryDto(
-                activeEntry.getScanTime(),
+        final ParkingCheckoutResponse parkingCheckoutResponse = new ParkingCheckoutResponse(
+                activeEntry.scanTime(),
                 exitTime,
                 stayDuration.getSeconds(),
                 commissionValue
         );
-        activeEntryRepository.delete(activeEntry);
-        return parkingCheckoutSummaryDto;
+        activeEntryRepository.deleteById(activeEntry.activeEntryId());
+        return parkingCheckoutResponse;
     }
 
     private BigDecimal calculateTotalCommissionValue(
