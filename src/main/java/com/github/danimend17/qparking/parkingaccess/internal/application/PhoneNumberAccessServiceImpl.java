@@ -9,6 +9,7 @@ import com.github.danimend17.qparking.parkingaccess.internal.PhoneNumberAccessRe
 import com.github.danimend17.qparking.parkingaccess.internal.PhoneNumberAccessService;
 import com.github.danimend17.qparking.parkingaccess.internal.domain.ActiveEntry;
 import com.github.danimend17.qparking.parkingaccess.internal.domain.DuplicateActiveParkingEntryException;
+import com.github.danimend17.qparking.parkingaccess.internal.domain.InvalidParkingAccessException;
 import com.github.danimend17.qparking.parkingaccess.internal.infrastructure.persistence.ActiveEntryRepository;
 import com.github.danimend17.qparking.user.UserService;
 import lombok.RequiredArgsConstructor;
@@ -26,25 +27,30 @@ public class PhoneNumberAccessServiceImpl implements PhoneNumberAccessService {
     private final UserParkingService userParkingService;
     private final AccessReaderQueryService accessReaderQueryService;
     private final UserService userService;
+    private final ParkingEntryQueryService parkingEntryQueryService;
 
     @Override
     public ParkingAccessResponse registerParkingAccess(Long readerId, PhoneNumberAccessRequest phoneNumberRequest) {
         final ParkingDto parking = userParkingService.getUserParking();
-        final AccessReaderDto parkingReader = accessReaderQueryService.getParkingReader(readerId, parking.parkingId());
+        final AccessReaderDto entryReader = accessReaderQueryService.getParkingReader(readerId, parking.parkingId());
+        if (!entryReader.isEntry()) {
+            throw new InvalidParkingAccessException("Parking entry is not allowed on an exit reader.");
+        }
         final Long userId = userService.getUserByPhoneNumber(phoneNumberRequest.phoneNumber()).userId();
 
-        if (activeEntryRepository.existsByUserIdAndReaderId(userId, parkingReader.readerId())) {
-            throw new DuplicateActiveParkingEntryException(userId, parking.parkingId());
+        if (parkingEntryQueryService.activeParkingEntryExists(userId, parking.parkingId())) {
+            throw new DuplicateActiveParkingEntryException(userId);
         }
+
         final ActiveEntry savedEntry = activeEntryRepository.save(ActiveEntry.builder()
-                .readerId(parkingReader.readerId())
+                .readerId(entryReader.readerId())
                 .userId(userId)
                 .scanTime(LocalDateTime.now())
                 .build()
         );
         return new ParkingAccessResponse(
                 parking.parkingName(),
-                parkingReader.accessName(),
+                entryReader.accessName(),
                 savedEntry.getScanTime()
         );
     }
