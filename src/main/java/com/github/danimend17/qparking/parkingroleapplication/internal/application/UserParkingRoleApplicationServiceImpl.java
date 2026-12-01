@@ -7,7 +7,7 @@ import com.github.danimend17.qparking.parkingroleapplication.internal.domain.Par
 import com.github.danimend17.qparking.parkingroleapplication.internal.domain.ParkingRoleApplicationNotFoundException;
 import com.github.danimend17.qparking.parkingroleapplication.internal.infrastructure.persistence.ParkingRoleApplicationRepository;
 import com.github.danimend17.qparking.parkingroleapplication.internal.web.ParkingRoleApplicationDto;
-import com.github.danimend17.qparking.parkinguser.UserParkingRoleService;
+import com.github.danimend17.qparking.parkinguser.ParkingUserService;
 import com.github.danimend17.qparking.shared.models.PageResult;
 import com.github.danimend17.qparking.user.UserService;
 import com.github.danimend17.qparking.user.UserSummaryDto;
@@ -32,7 +32,7 @@ public class UserParkingRoleApplicationServiceImpl implements UserParkingRoleApp
     private final UserParkingService userParkingService;
     private final UserService userService;
     private final ParkingRoleQueryService parkingRoleQueryService;
-    private final UserParkingRoleService userParkingRoleService;
+    private final ParkingUserService parkingUserService;
     private static final int PAGE_SIZE = 10;
 
     @Override
@@ -45,7 +45,7 @@ public class UserParkingRoleApplicationServiceImpl implements UserParkingRoleApp
         roleApplication.approveRoleApplication();
         final ParkingRoleApplication approvedApplication = parkingRoleApplicationRepository.save(roleApplication);
 
-        userParkingRoleService.assignUserParkingRole(
+        parkingUserService.assignUserParkingRole(
                 approvedApplication.getUserId(),
                 approvedApplication.getParkingId(),
                 approvedApplication.getParkingRoleId()

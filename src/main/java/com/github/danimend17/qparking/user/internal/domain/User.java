@@ -1,10 +1,12 @@
 package com.github.danimend17.qparking.user.internal.domain;
 
 import com.github.danimend17.qparking.shared.enums.Platform;
+import com.github.danimend17.qparking.user.InsufficientUserCreditException;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
@@ -62,6 +64,13 @@ public class User {
     @PreUpdate
     public void preUpdate() {
         updatedAt = LocalDateTime.now();
+    }
+
+    public void deductCredit(BigDecimal commission) {
+        if (this.credit.compareTo(commission) < 0) {
+            throw new InsufficientUserCreditException(commission);
+        }
+        this.credit = this.credit.subtract(commission).setScale(2, RoundingMode.HALF_EVEN);
     }
 
 }

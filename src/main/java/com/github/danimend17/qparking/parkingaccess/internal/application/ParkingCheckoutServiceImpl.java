@@ -1,0 +1,100 @@
+package com.github.danimend17.qparking.parkingaccess.internal.application;
+
+import com.github.danimend17.qparking.accessreader.AccessReaderDto;
+import com.github.danimend17.qparking.accessreader.AccessReaderQueryService;
+import com.github.danimend17.qparking.parking.ParkingDto;
+import com.github.danimend17.qparking.parking.UserParkingService;
+import com.github.danimend17.qparking.parkingaccess.internal.ParkingCheckoutService;
+import com.github.danimend17.qparking.parkingaccess.internal.ParkingCheckoutSummaryDto;
+import com.github.danimend17.qparking.parkingaccess.internal.PhoneNumberAccessRequest;
+import com.github.danimend17.qparking.parkingaccess.internal.domain.ActiveEntry;
+import com.github.danimend17.qparking.parkingaccess.internal.domain.ActiveParkingEntryNotFoundException;
+import com.github.danimend17.qparking.parkingaccess.internal.infrastructure.persistence.ActiveEntryRepository;
+import com.github.danimend17.qparking.parkinguser.ParkingUserService;
+import com.github.danimend17.qparking.parkinguser.ParkingUserSummaryDto;
+import com.github.danimend17.qparking.shared.enums.CommissionRate;
+import com.github.danimend17.qparking.user.UserCreditService;
+import com.github.danimend17.qparking.user.UserDto;
+import com.github.danimend17.qparking.user.UserService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.util.Optional;
+
+@Service
+@Transactional
+@RequiredArgsConstructor
+public class ParkingCheckoutServiceImpl implements ParkingCheckoutService {
+
+    private final UserParkingService userParkingService;
+    private final UserService userService;
+    private final UserCreditService userCreditService;
+    private final AccessReaderQueryService accessReaderQueryService;
+    private final ActiveEntryRepository activeEntryRepository;
+    private final ParkingUserService parkingUserService;
+
+    @Override
+    public ParkingCheckoutSummaryDto checkout(Long readerId, PhoneNumberAccessRequest phoneNumberRequest) {
+        final ParkingDto parking = userParkingService.getUserParking();
+        final AccessReaderDto exitReader = accessReaderQueryService.getParkingReader(readerId, parking.parkingId());
+        final UserDto user = userService.getUserByPhoneNumber(phoneNumberRequest.phoneNumber());
+
+        final ActiveEntry activeEntry = activeEntryRepository.findByUserIdAndReaderId(user.userId(), readerId)
+                .orElseThrow(() -> new ActiveParkingEntryNotFoundException(user.userId(), parking.parkingId()));
+
+        final Optional<ParkingUserSummaryDto> parkingUserSummary = parkingUserService
+                .getParkingUserSummary(user.userId(), parking.parkingId());
+
+        final LocalDateTime exitTime = LocalDateTime.now();
+        final Duration stayDuration = Duration.between(activeEntry.getScanTime(), exitTime);
+
+        final BigDecimal commissionValue = parkingUserSummary
+                .map(parkingUser ->
+                        calculateTotalCommissionValue(
+                                parkingUser.commissionPeriod(),
+                                parkingUser.commissionValue(),
+                                stayDuration
+                        )
+                ).orElseGet(() -> calculateTotalCommissionValue(
+                        parking.commissionRate(),
+                        getParkingCommissionValue(parking),
+                        stayDuration
+                ));
+        userCreditService.deductCredit(user.userId(), commissionValue);
+
+        final AccessReaderDto entryReader = accessReaderQueryService
+                .getParkingReader(activeEntry.getReaderId(), parking.parkingId());
+
+        return new ParkingCheckoutSummaryDto(
+                entryReader.accessName(),
+                exitReader.accessName(),
+                activeEntry.getScanTime(),
+                exitTime,
+                stayDuration.getSeconds()
+        );
+    }
+
+    private BigDecimal calculateTotalCommissionValue(
+            CommissionRate commissionRate,
+            BigDecimal commissionValue,
+            Duration stayDuration
+    ) {
+        if (CommissionRate.HOURLY == commissionRate) {
+            return stayDuration.toMinutesPart() >= 30
+                    ? commissionValue.multiply(BigDecimal.valueOf(stayDuration.toHours() + 1))
+                    : commissionValue.multiply(BigDecimal.valueOf(stayDuration.toHours()));
+        }
+        return commissionValue.multiply(BigDecimal.valueOf(stayDuration.toDays() + 1));
+    }
+
+    private BigDecimal getParkingCommissionValue(ParkingDto parking) {
+        return CommissionRate.HOURLY == parking.commissionRate()
+                ? parking.hourlyRate()
+                : parking.flatRate();
+    }
+
+}

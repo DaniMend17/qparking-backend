@@ -6,7 +6,7 @@ import com.github.danimend17.qparking.accessreader.internal.infrastructure.persi
 import com.github.danimend17.qparking.accessreader.internal.web.AccessReaderRequest;
 import com.github.danimend17.qparking.accessreader.internal.domain.AccessReader;
 import com.github.danimend17.qparking.accessreader.internal.domain.DuplicatedReaderNameException;
-import com.github.danimend17.qparking.accessreader.internal.domain.ReaderNotFoundException;
+import com.github.danimend17.qparking.accessreader.ReaderNotFoundException;
 import com.github.danimend17.qparking.parking.UserParkingService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

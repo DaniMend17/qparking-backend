@@ -5,6 +5,7 @@ import com.github.danimend17.qparking.parking.ParkingQueryService;
 import com.github.danimend17.qparking.parking.ParkingNotFoundException;
 import com.github.danimend17.qparking.parking.internal.infrastructure.persistence.ParkingRepository;
 import com.github.danimend17.qparking.parking.internal.web.mapper.ParkingMapper;
+import com.github.danimend17.qparking.shared.enums.CommissionRate;
 import com.github.danimend17.qparking.shared.models.PageResult;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -12,6 +13,8 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
 
 @Service
 @Transactional(readOnly = true)
@@ -42,6 +45,16 @@ public class ParkingQueryServiceImpl implements ParkingQueryService {
     public ParkingDto getParkingByName(String parkingName) {
         return parkingRepository.findByParkingName(parkingName)
                 .map(mapper::toDto)
+                .orElseThrow(ParkingNotFoundException::new);
+    }
+
+    @Override
+    public BigDecimal getParkingCommissionValue(Long parkingId) {
+        return parkingRepository.findById(parkingId)
+                .map(parking -> CommissionRate.HOURLY == parking.getCommissionRate()
+                        ? parking.getHourlyRate()
+                        : parking.getFlatRate()
+                )
                 .orElseThrow(ParkingNotFoundException::new);
     }
 }
