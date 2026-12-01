@@ -1,36 +1,50 @@
 package com.github.danimend17.qparking.parkingaccess.internal;
 
+import com.github.danimend17.qparking.accessreader.AccessReaderDto;
+import com.github.danimend17.qparking.accessreader.AccessReaderQueryService;
 import com.github.danimend17.qparking.parking.ParkingDto;
 import com.github.danimend17.qparking.parking.UserParkingService;
-import com.github.danimend17.qparking.parkinguser.ParkingUserService;
-import com.github.danimend17.qparking.shared.enums.CommissionRate;
-import com.github.danimend17.qparking.user.UserDto;
 import com.github.danimend17.qparking.user.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 @Service
+@Transactional
 @RequiredArgsConstructor
 public class PhoneNumberAccessServiceImpl implements PhoneNumberAccessService {
 
     private final ActiveEntryRepository activeEntryRepository;
     private final UserParkingService userParkingService;
+    private final AccessReaderQueryService accessReaderQueryService;
     private final UserService userService;
-    private final ParkingUserService parkingUserService;
 
     @Override
-    public void registerParkingAccess(PhoneNumberAccessRequest phoneNumberRequest) {
+    public ParkingAccessResponse registerParkingAccess(Long readerId, PhoneNumberAccessRequest phoneNumberRequest) {
         final ParkingDto parking = userParkingService.getUserParking();
-        final UserDto user = userService.getUserByPhoneNumber(phoneNumberRequest.phoneNumber());
-        parkingUserService.hasAParkingRole(user.userId(), parking.parkingId());
+        final AccessReaderDto parkingReader = accessReaderQueryService.getParkingReader(readerId, parking.parkingId());
+        final Long userId = userService.getUserByPhoneNumber(phoneNumberRequest.phoneNumber()).userId();
+
+        if (activeEntryRepository.existsByUserIdAndReaderId(userId, parkingReader.readerId())) {
+            throw new DuplicateActiveParkingEntryException(userId, parking.parkingId());
+        }
+        final ActiveEntry savedEntry = activeEntryRepository.save(ActiveEntry.builder()
+                .readerId(parkingReader.readerId())
+                .userId(userId)
+                .scanTime(LocalDateTime.now())
+                .build()
+        );
+        return new ParkingAccessResponse(
+                parking.parkingName(),
+                parkingReader.accessName(),
+                savedEntry.getScanTime()
+        );
     }
 
-    private boolean validateUserAccess(BigDecimal userCredit, ParkingDto parking) {
-        if (CommissionRate.HOURLY == parking.commissionRate()) {
-            return userCredit.compareTo(parking.hourlyRate()) > 0;
-        }
-        return userCredit.compareTo(parking.flatRate()) > 0;
+    @Override
+    public void registerParkingExit(Long readerId, PhoneNumberAccessRequest phoneNumberRequest) {
+
     }
 }
