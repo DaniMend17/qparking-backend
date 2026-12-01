@@ -1,12 +1,12 @@
 package com.github.danimend17.qparking.parkingaccess.internal;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public record ParkingCheckoutSummaryDto(
-        String entryName,
-        String exitName,
         LocalDateTime firstScanTime,
         LocalDateTime lastScanTime,
-        Long accessDuration
+        Long accessDuration,
+        BigDecimal commissionValue
 ) {
 }
