@@ -8,4 +8,8 @@ public interface AccessReaderQueryService {
 
     AccessReaderDto getParkingReader(Long readerId, Long parkingId);
 
+    boolean parkingReaderExistsInParking(Long readerId, Long parkingId);
+
+    String getParkingReaderName(Long readerId);
+
 }

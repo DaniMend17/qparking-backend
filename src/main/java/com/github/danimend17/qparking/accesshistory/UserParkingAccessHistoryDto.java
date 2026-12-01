@@ -1,8 +1,10 @@
-package com.github.danimend17.qparking.parkingaccess.internal;
+package com.github.danimend17.qparking.accesshistory;
 
 import java.time.LocalDateTime;
 
-public record ParkingCheckoutSummaryDto(
+public record UserParkingAccessHistoryDto(
+        Long userId,
+        Long parkingTransactionId,
         String entryName,
         String exitName,
         LocalDateTime firstScanTime,

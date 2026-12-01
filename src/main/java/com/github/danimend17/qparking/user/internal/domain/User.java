@@ -68,7 +68,7 @@ public class User {
 
     public void deductCredit(BigDecimal commission) {
         if (this.credit.compareTo(commission) < 0) {
-            throw new InsufficientUserCreditException(commission);
+            throw new InsufficientUserCreditException(commission, this.credit);
         }
         this.credit = this.credit.subtract(commission).setScale(2, RoundingMode.HALF_EVEN);
     }
