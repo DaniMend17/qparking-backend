@@ -40,11 +40,11 @@ public class ParkingCheckoutServiceImpl implements ParkingCheckoutService {
         final ActiveEntry activeEntry = activeEntryRepository.findByUserIdAndReaderId(user.userId(), readerId)
                 .orElseThrow(() -> new ActiveParkingEntryNotFoundException(user.userId(), parking.parkingId()));
 
-        final LocalDateTime exitTime = LocalDateTime.now();
-        final Duration stayDuration = Duration.between(activeEntry.getScanTime(), exitTime);
-
         final Optional<ParkingUserSummaryDto> parkingUserSummary = parkingUserService
                 .getParkingUserSummary(user.userId(), parking.parkingId());
+
+        final LocalDateTime exitTime = LocalDateTime.now();
+        final Duration stayDuration = Duration.between(activeEntry.getScanTime(), exitTime);
 
         final BigDecimal commissionValue = parkingUserSummary
                 .map(parkingUser ->
