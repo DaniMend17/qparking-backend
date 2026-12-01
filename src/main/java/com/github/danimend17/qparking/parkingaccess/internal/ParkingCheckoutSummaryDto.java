@@ -7,6 +7,6 @@ public record ParkingCheckoutSummaryDto(
         String exitName,
         LocalDateTime firstScanTime,
         LocalDateTime lastScanTime,
-        Integer accessDuration
+        Long accessDuration
 ) {
 }
