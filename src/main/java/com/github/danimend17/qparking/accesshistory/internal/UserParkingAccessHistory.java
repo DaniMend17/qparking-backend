@@ -1,4 +1,4 @@
-package com.github.danimend17.qparking.accesshistory;
+package com.github.danimend17.qparking.accesshistory.internal;
 
 import jakarta.persistence.*;
 import lombok.Getter;
