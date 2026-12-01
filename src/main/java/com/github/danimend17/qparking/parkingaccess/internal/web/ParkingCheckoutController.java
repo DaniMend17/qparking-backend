@@ -1,7 +1,7 @@
 package com.github.danimend17.qparking.parkingaccess.internal.web;
 
 import com.github.danimend17.qparking.parkingaccess.internal.ParkingCheckoutService;
-import com.github.danimend17.qparking.parkingaccess.internal.ParkingCheckoutSummaryDto;
+import com.github.danimend17.qparking.parkingaccess.internal.ParkingCheckoutResponse;
 import com.github.danimend17.qparking.parkingaccess.internal.PhoneNumberAccessRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -16,7 +16,7 @@ public class ParkingCheckoutController {
     private final ParkingCheckoutService parkingCheckoutService;
 
     @PostMapping(path = "{id}")
-    public ResponseEntity<ParkingCheckoutSummaryDto> checkout(
+    public ResponseEntity<ParkingCheckoutResponse> checkout(
             @PathVariable Long id,
             @Valid @RequestBody PhoneNumberAccessRequest request
     ) {
