@@ -42,4 +42,15 @@ public class AccessReaderQueryServiceImpl implements AccessReaderQueryService {
                 .orElseThrow(() -> new ReaderNotFoundException(readerId));
     }
 
+    @Override
+    public boolean parkingReaderExistsInParking(Long readerId, Long parkingId) {
+        return accessReaderRepository.existsByReaderIdAndParkingId(readerId, parkingId);
+    }
+
+    @Override
+    public String getParkingReaderName(Long readerId) {
+        return accessReaderRepository.findAccessNameByReaderId(readerId)
+                .orElseThrow(() -> new ReaderNotFoundException(readerId));
+    }
+
 }
