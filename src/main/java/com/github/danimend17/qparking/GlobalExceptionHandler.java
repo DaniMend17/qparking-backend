@@ -1,5 +1,6 @@
 package com.github.danimend17.qparking;
 
+import com.github.danimend17.qparking.accessreader.ReaderNotFoundException;
 import com.github.danimend17.qparking.parking.ParkingNotFoundException;
 import com.github.danimend17.qparking.parking.ParkingNotFoundForUserException;
 import com.github.danimend17.qparking.parkingrole.ParkingRoleNotFoundException;
@@ -73,5 +74,11 @@ public class GlobalExceptionHandler {
         return problemDetail;
     }
 
+    @ExceptionHandler(ReaderNotFoundException.class)
+    public ProblemDetail readerNotFoundHandler(ReaderNotFoundException e) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
+        problemDetail.setTitle("Reader not found error");
+        return problemDetail;
+    }
 
 }
