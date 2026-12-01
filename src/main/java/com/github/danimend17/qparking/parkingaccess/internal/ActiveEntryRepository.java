@@ -1,5 +1,6 @@
 package com.github.danimend17.qparking.parkingaccess.internal;
 
+import com.github.danimend17.qparking.parkingaccess.internal.domain.ActiveEntry;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

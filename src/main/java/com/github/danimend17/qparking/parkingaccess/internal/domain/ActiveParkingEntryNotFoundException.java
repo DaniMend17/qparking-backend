@@ -1,4 +1,4 @@
-package com.github.danimend17.qparking.parkingaccess.internal;
+package com.github.danimend17.qparking.parkingaccess.internal.domain;
 
 public class ActiveParkingEntryNotFoundException extends RuntimeException {
     public ActiveParkingEntryNotFoundException(Long userId, Long parkingId) {

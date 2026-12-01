@@ -4,6 +4,8 @@ import com.github.danimend17.qparking.accessreader.AccessReaderDto;
 import com.github.danimend17.qparking.accessreader.AccessReaderQueryService;
 import com.github.danimend17.qparking.parking.ParkingDto;
 import com.github.danimend17.qparking.parking.UserParkingService;
+import com.github.danimend17.qparking.parkingaccess.internal.domain.ActiveEntry;
+import com.github.danimend17.qparking.parkingaccess.internal.domain.DuplicateActiveParkingEntryException;
 import com.github.danimend17.qparking.user.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
