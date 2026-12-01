@@ -9,6 +9,8 @@ public interface UserParkingAccessHistoryMapper {
 
     @Mapping(target = "accessHistoryId", ignore = true)
     @Mapping(target = "registeredAt", ignore = true)
+    @Mapping(source = "entryName", target = "parkingEntryName")
+    @Mapping(source = "exitName", target = "parkingExitName")
     UserParkingAccessHistory toModel(UserParkingAccessHistoryDto dto);
 
 }
