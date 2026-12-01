@@ -6,6 +6,7 @@ import com.github.danimend17.qparking.parking.ParkingNotFoundForUserException;
 import com.github.danimend17.qparking.parkingrole.ParkingRoleNotFoundException;
 import com.github.danimend17.qparking.role.RoleNameNotFoundException;
 import com.github.danimend17.qparking.role.RoleNotFoundException;
+import com.github.danimend17.qparking.user.InsufficientUserCreditException;
 import com.github.danimend17.qparking.user.UserNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -23,6 +24,14 @@ public class GlobalExceptionHandler {
         final ProblemDetail problemDetail = ProblemDetail
                 .forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
         problemDetail.setTitle("User not founded");
+        return problemDetail;
+    }
+
+    @ExceptionHandler(InsufficientUserCreditException.class)
+    public ProblemDetail insufficientUserCreditHandler(InsufficientUserCreditException e) {
+        final ProblemDetail problemDetail = ProblemDetail
+                .forStatusAndDetail(HttpStatus.PAYMENT_REQUIRED, e.getMessage());
+        problemDetail.setTitle("Insufficient user credit error");
         return problemDetail;
     }
 
