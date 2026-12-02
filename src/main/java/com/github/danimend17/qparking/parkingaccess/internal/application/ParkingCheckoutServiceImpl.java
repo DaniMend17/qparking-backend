@@ -7,7 +7,6 @@ import com.github.danimend17.qparking.accessreader.AccessReaderQueryService;
 import com.github.danimend17.qparking.parking.ParkingDto;
 import com.github.danimend17.qparking.parking.UserParkingService;
 import com.github.danimend17.qparking.parkingaccess.internal.ActiveEntryDto;
-import com.github.danimend17.qparking.parkingaccess.internal.ParkingCheckoutService;
 import com.github.danimend17.qparking.parkingaccess.internal.ParkingCheckoutResponse;
 import com.github.danimend17.qparking.parkingaccess.internal.PhoneNumberAccessRequest;
 import com.github.danimend17.qparking.parkingaccess.internal.domain.ActiveParkingEntryNotFoundException;
