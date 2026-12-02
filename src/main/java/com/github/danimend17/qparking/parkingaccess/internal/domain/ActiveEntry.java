@@ -19,6 +19,9 @@ public class ActiveEntry {
     @Column(name = "active_parking_entry_id")
     private Long activeEntryId;
 
+    @Column(nullable = false)
+    private Long parkingId;
+
     @Column(name = "parking_access_reader_id", nullable = false)
     private Long readerId;
 
@@ -27,10 +30,5 @@ public class ActiveEntry {
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime scanTime;
-
-    @PrePersist
-    public void prePersist() {
-        scanTime = LocalDateTime.now();
-    }
 
 }
