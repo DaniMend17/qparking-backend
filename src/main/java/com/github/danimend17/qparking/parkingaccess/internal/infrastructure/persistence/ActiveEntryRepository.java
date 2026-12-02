@@ -9,6 +9,7 @@ public interface ActiveEntryRepository extends JpaRepository<ActiveEntry, Long> 
 
     boolean existsByUserIdAndParkingId(Long userId, Long parkingId);
 
-    Optional<ActiveEntry> findByUserId(Long userId);
+    Optional<ActiveEntry> findByUserIdAndParkingId(Long userId, Long parkingId);
+
 
 }
