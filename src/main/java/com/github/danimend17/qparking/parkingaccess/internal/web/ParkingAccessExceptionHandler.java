@@ -8,11 +8,8 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-@RestControllerAdvice(basePackageClasses = {
-        ParkingAccessController.class,
-        ParkingCheckoutController.class
-})
-public class ParkingAccessExceptionHandler {
+@RestControllerAdvice(basePackageClasses = ParkingAccessController.class)
+class ParkingAccessExceptionHandler {
 
     @ExceptionHandler(ActiveParkingEntryNotFoundException.class)
     public ProblemDetail activeParkingEntryNotFoudHandler(ActiveParkingEntryNotFoundException e) {
@@ -23,7 +20,7 @@ public class ParkingAccessExceptionHandler {
     }
 
     @ExceptionHandler(DuplicateActiveParkingEntryException.class)
-    public ProblemDetail activeParkingEntryNotFoudHandler(DuplicateActiveParkingEntryException e) {
+    public ProblemDetail duplicateActiveParkingEntryHandler(DuplicateActiveParkingEntryException e) {
         final ProblemDetail problemDetail = ProblemDetail
                 .forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
         problemDetail.setTitle("Duplicated active entry error");
@@ -33,7 +30,7 @@ public class ParkingAccessExceptionHandler {
     @ExceptionHandler(InvalidParkingAccessException.class)
     public ProblemDetail invalidParkingAccessHandler(InvalidParkingAccessException e) {
         final ProblemDetail problemDetail = ProblemDetail
-                .forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
+                .forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT, e.getMessage());
         problemDetail.setTitle("Invalid parking operation error");
         return problemDetail;
     }

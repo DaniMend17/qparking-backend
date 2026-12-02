@@ -66,11 +66,15 @@ public class User {
         updatedAt = LocalDateTime.now();
     }
 
-    public void deductCredit(BigDecimal commission) {
-        if (this.credit.compareTo(commission) < 0) {
-            throw new InsufficientUserCreditException(commission, this.credit);
+    public void deductCredit(BigDecimal amount) {
+        if (amount == null || amount.signum() <= 0) {
+            throw new IllegalArgumentException("Invalid credit amount");
         }
-        this.credit = this.credit.subtract(commission).setScale(2, RoundingMode.HALF_EVEN);
+
+        if (this.credit.compareTo(amount) < 0) {
+            throw new InsufficientUserCreditException(amount, this.credit);
+        }
+        this.credit = this.credit.subtract(amount).setScale(2, RoundingMode.HALF_EVEN);
     }
 
 }

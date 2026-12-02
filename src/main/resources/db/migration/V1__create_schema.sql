@@ -165,11 +165,14 @@ CREATE TABLE exit_qr_codes
 CREATE TABLE active_parking_entries
 (
     active_parking_entry_id  bigserial NOT NULL,
+    parking_id               bigint    NOT NULL,
     parking_access_reader_id bigint    NOT NULL,
     user_id                  bigint    NOT NULL,
     scan_time                timestamp NOT NULL,
     CONSTRAINT active_parking_entries_pk PRIMARY KEY (active_parking_entry_id),
     CONSTRAINT uniq_active_parking_entries_user_id UNIQUE (user_id),
+    CONSTRAINT fk_active_entries_parking_id FOREIGN KEY (parking_id)
+        REFERENCES parkings (parking_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
     CONSTRAINT fk_active_entries_reader_id FOREIGN KEY (parking_access_reader_id)
         REFERENCES parking_access_readers (parking_access_reader_id) ON DELETE NO ACTION ON UPDATE NO ACTION,
     CONSTRAINT fk_active_entries_user_id FOREIGN KEY (user_id)

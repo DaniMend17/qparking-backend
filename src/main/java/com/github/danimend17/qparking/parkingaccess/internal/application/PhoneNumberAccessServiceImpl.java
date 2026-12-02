@@ -4,9 +4,8 @@ import com.github.danimend17.qparking.accessreader.AccessReaderDto;
 import com.github.danimend17.qparking.accessreader.AccessReaderQueryService;
 import com.github.danimend17.qparking.parking.ParkingDto;
 import com.github.danimend17.qparking.parking.UserParkingService;
-import com.github.danimend17.qparking.parkingaccess.internal.ParkingAccessResponse;
-import com.github.danimend17.qparking.parkingaccess.internal.PhoneNumberAccessRequest;
-import com.github.danimend17.qparking.parkingaccess.internal.PhoneNumberAccessService;
+import com.github.danimend17.qparking.parkingaccess.internal.web.ParkingAccessResponse;
+import com.github.danimend17.qparking.parkingaccess.internal.web.PhoneNumberAccessRequest;
 import com.github.danimend17.qparking.parkingaccess.internal.domain.ActiveEntry;
 import com.github.danimend17.qparking.parkingaccess.internal.domain.DuplicateActiveParkingEntryException;
 import com.github.danimend17.qparking.parkingaccess.internal.domain.InvalidParkingAccessException;
@@ -21,13 +20,12 @@ import java.time.LocalDateTime;
 @Service
 @Transactional
 @RequiredArgsConstructor
-public class PhoneNumberAccessServiceImpl implements PhoneNumberAccessService {
+class PhoneNumberAccessServiceImpl implements PhoneNumberAccessService {
 
     private final ActiveEntryRepository activeEntryRepository;
     private final UserParkingService userParkingService;
     private final AccessReaderQueryService accessReaderQueryService;
     private final UserService userService;
-    private final ParkingEntryQueryService parkingEntryQueryService;
 
     @Override
     public ParkingAccessResponse registerParkingAccess(Long readerId, PhoneNumberAccessRequest phoneNumberRequest) {
@@ -38,25 +36,19 @@ public class PhoneNumberAccessServiceImpl implements PhoneNumberAccessService {
         }
         final Long userId = userService.getUserByPhoneNumber(phoneNumberRequest.phoneNumber()).userId();
 
-        if (parkingEntryQueryService.activeParkingEntryExists(userId, parking.parkingId())) {
+        if (activeEntryRepository.existsByUserIdAndParkingId(userId, parking.parkingId())) {
             throw new DuplicateActiveParkingEntryException(userId);
         }
-
-        final ActiveEntry savedEntry = activeEntryRepository.save(ActiveEntry.builder()
-                .readerId(entryReader.readerId())
-                .userId(userId)
-                .scanTime(LocalDateTime.now())
-                .build()
-        );
+        final ActiveEntry savedEntry = activeEntryRepository.save(ActiveEntry.of(
+                parking.parkingId(),
+                entryReader.readerId(),
+                userId,
+                LocalDateTime.now()
+        ));
         return new ParkingAccessResponse(
                 parking.parkingName(),
                 entryReader.accessName(),
                 savedEntry.getScanTime()
         );
-    }
-
-    @Override
-    public void registerParkingExit(Long readerId, PhoneNumberAccessRequest phoneNumberRequest) {
-
     }
 }

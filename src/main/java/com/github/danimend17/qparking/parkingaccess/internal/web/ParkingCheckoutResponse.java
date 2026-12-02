@@ -1,4 +1,4 @@
-package com.github.danimend17.qparking.parkingaccess.internal;
+package com.github.danimend17.qparking.parkingaccess.internal.web;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 
