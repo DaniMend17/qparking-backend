@@ -7,7 +7,7 @@ import java.util.Optional;
 
 public interface ActiveEntryRepository extends JpaRepository<ActiveEntry, Long> {
 
-    boolean existsByUserIdAndReaderId(Long userId, Long readerId);
+    boolean existsByUserIdAndParkingId(Long userId, Long parkingId);
 
     Optional<ActiveEntry> findByUserId(Long userId);
 
