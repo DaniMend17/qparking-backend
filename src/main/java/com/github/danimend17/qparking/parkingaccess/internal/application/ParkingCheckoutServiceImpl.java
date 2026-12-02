@@ -4,7 +4,7 @@ import com.github.danimend17.qparking.accesshistory.UserParkingAccessHistoryDto;
 import com.github.danimend17.qparking.accesshistory.UserParkingAccessHistoryService;
 import com.github.danimend17.qparking.accessreader.AccessReaderDto;
 import com.github.danimend17.qparking.accessreader.AccessReaderQueryService;
-import com.github.danimend17.qparking.parking.ParkingDto;
+import com.github.danimend17.qparking.parking.ParkingAccessInfo;
 import com.github.danimend17.qparking.parking.UserParkingService;
 import com.github.danimend17.qparking.parkingaccess.internal.web.ParkingCheckoutResponse;
 import com.github.danimend17.qparking.parkingaccess.internal.web.PhoneNumberAccessRequest;
@@ -32,24 +32,27 @@ import java.time.LocalDateTime;
 class ParkingCheckoutServiceImpl implements ParkingCheckoutService {
 
     private final UserParkingService userParkingService;
-    private final UserService userService;
-    private final UserCreditService userCreditService;
     private final AccessReaderQueryService accessReaderQueryService;
+    private final UserService userService;
     private final ActiveEntryRepository activeEntryRepository;
     private final ParkingUserService parkingUserService;
+    private final UserCreditService userCreditService;
     private final ParkingTransactionService parkingTransactionService;
     private final UserParkingAccessHistoryService userParkingAccessHistoryService;
     private final ParkingCommissionCalculator parkingCommissionCalculator;
 
     @Override
     public ParkingCheckoutResponse checkout(Long readerId, PhoneNumberAccessRequest phoneNumberRequest) {
-        final ParkingDto parking = userParkingService.getUserParking();
+        final LocalDateTime exitTime = LocalDateTime.now();
+        final ParkingAccessInfo parking = userParkingService.getUserParkingAccessInfo(exitTime);
 
         final AccessReaderDto exitReader = accessReaderQueryService.getParkingReader(readerId, parking.parkingId());
         if (exitReader.isEntry()) {
             throw new InvalidParkingAccessException("Parking exit is not allowed on an access reader.");
         }
-
+        if (!parking.isOpen()) {
+            throw new InvalidParkingAccessException("Parking exit time is after parking schedule closing time");
+        }
         final UserDto user = userService.getUserByPhoneNumber(phoneNumberRequest.phoneNumber());
 
         final ActiveEntryDto activeEntry = activeEntryRepository
@@ -61,7 +64,6 @@ class ParkingCheckoutServiceImpl implements ParkingCheckoutService {
                 ))
                 .orElseThrow(() -> new ActiveParkingEntryNotFoundException(user.userId(), parking.parkingId()));
 
-        final LocalDateTime exitTime = LocalDateTime.now();
         final Duration stayDuration = Duration.between(activeEntry.scanTime(), exitTime);
 
         final BigDecimal commissionValue = parkingUserService

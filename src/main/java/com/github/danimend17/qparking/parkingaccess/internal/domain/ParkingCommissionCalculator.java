@@ -1,6 +1,6 @@
 package com.github.danimend17.qparking.parkingaccess.internal.domain;
 
-import com.github.danimend17.qparking.parking.ParkingDto;
+import com.github.danimend17.qparking.parking.ParkingAccessInfo;
 import com.github.danimend17.qparking.shared.enums.CommissionRate;
 import org.springframework.stereotype.Component;
 
@@ -21,7 +21,7 @@ public class ParkingCommissionCalculator {
         return commissionValue.multiply(BigDecimal.valueOf(stayDuration.toDays() + 1));
     }
 
-    public BigDecimal getParkingCommission(ParkingDto parking) {
+    public BigDecimal getParkingCommission(ParkingAccessInfo parking) {
         return CommissionRate.HOURLY == parking.commissionRate()
                 ? parking.hourlyRate()
                 : parking.flatRate();

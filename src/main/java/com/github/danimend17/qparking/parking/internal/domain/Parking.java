@@ -1,11 +1,11 @@
 package com.github.danimend17.qparking.parking.internal.domain;
 
 import com.github.danimend17.qparking.shared.enums.CommissionRate;
-import com.github.danimend17.qparking.shared.enums.OperationDay;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.math.BigDecimal;
+import java.time.DayOfWeek;
 import java.time.LocalDateTime;
 import java.util.*;
 
@@ -62,6 +62,10 @@ public class Parking {
         if (Objects.isNull(updatedAt)) updatedAt = LocalDateTime.now();
     }
 
+    public void assignUser(Long userId) {
+        this.userId = userId;
+    }
+
     public void updateDetails(Parking parking) {
         if (Objects.isNull(parking)) return;
         this.setParkingName(parking.getParkingName());
@@ -74,7 +78,6 @@ public class Parking {
         if (Objects.isNull(parking.getParkingSchedule())) return;
         parking.getParkingSchedule().forEach(this::addOrUpdateParkingSchedule);
     }
-
 
     private void addOrUpdateParkingSchedule(ParkingSchedule parkingSchedule) {
         if (Objects.isNull(parkingSchedule)) return;
@@ -94,7 +97,7 @@ public class Parking {
         newParkingSchedule.setParking(this);
     }
 
-    private Optional<ParkingSchedule> findParkingScheduleDay(OperationDay weekday) {
+    private Optional<ParkingSchedule> findParkingScheduleDay(DayOfWeek weekday) {
         for (ParkingSchedule parkingSchedule : parkingSchedule) {
             if (parkingSchedule.getWeekday() == weekday) {
                 return Optional.of(parkingSchedule);
@@ -111,9 +114,12 @@ public class Parking {
         oldParkingSchedule.setClosingTime(newParkingSchedule.getClosingTime());
     }
 
-    public void assignUser(Long userId) {
-        this.userId = userId;
+    public boolean checkParkingSchedule(LocalDateTime dateTime) {
+        if (this.parkingSchedule == null || this.parkingSchedule.isEmpty()) return false;
+
+        for (ParkingSchedule schedule : this.parkingSchedule) {
+            if (schedule.isWithinRange(dateTime)) return true;
+        }
+        return false;
     }
-
-
 }
