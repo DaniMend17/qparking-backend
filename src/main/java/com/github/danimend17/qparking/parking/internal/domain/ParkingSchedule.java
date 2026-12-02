@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.DayOfWeek;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 @Entity
@@ -34,5 +35,16 @@ public class ParkingSchedule {
     @JoinColumn(name = "parking_id")
     @ToString.Exclude
     private Parking parking;
+
+    public boolean isWithinRange(LocalDateTime dateTime) {
+        if (weekday == null || dateTime == null || openingTime == null || closingTime == null) {
+            return false;
+        }
+        final LocalTime time = dateTime.toLocalTime();
+        return dateTime.getDayOfWeek() == this.weekday &&
+                this.isOpen &&
+                !time.isBefore(openingTime) &&
+                !time.isAfter(closingTime);
+    }
 
 }
