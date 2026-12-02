@@ -2,7 +2,7 @@ package com.github.danimend17.qparking.parkingaccess.internal.application;
 
 import com.github.danimend17.qparking.accessreader.AccessReaderDto;
 import com.github.danimend17.qparking.accessreader.AccessReaderQueryService;
-import com.github.danimend17.qparking.parking.ParkingDto;
+import com.github.danimend17.qparking.parking.ParkingAccessInfo;
 import com.github.danimend17.qparking.parking.UserParkingService;
 import com.github.danimend17.qparking.parkingaccess.internal.web.ParkingAccessResponse;
 import com.github.danimend17.qparking.parkingaccess.internal.web.PhoneNumberAccessRequest;
@@ -29,11 +29,17 @@ class PhoneNumberAccessServiceImpl implements PhoneNumberAccessService {
 
     @Override
     public ParkingAccessResponse registerParkingAccess(Long readerId, PhoneNumberAccessRequest phoneNumberRequest) {
-        final ParkingDto parking = userParkingService.getUserParking();
+        final LocalDateTime entryTime = LocalDateTime.now();
+        final ParkingAccessInfo parking = userParkingService.getUserParkingAccessInfo(entryTime);
+
         final AccessReaderDto entryReader = accessReaderQueryService.getParkingReader(readerId, parking.parkingId());
         if (!entryReader.isEntry()) {
             throw new InvalidParkingAccessException("Parking entry is not allowed on an exit reader.");
         }
+        if (!parking.isOpen()) {
+            throw new InvalidParkingAccessException("Parking entry time is before parking schedule opening time");
+        }
+
         final Long userId = userService.getUserByPhoneNumber(phoneNumberRequest.phoneNumber()).userId();
 
         if (activeEntryRepository.existsByUserIdAndParkingId(userId, parking.parkingId())) {
@@ -43,7 +49,7 @@ class PhoneNumberAccessServiceImpl implements PhoneNumberAccessService {
                 parking.parkingId(),
                 entryReader.readerId(),
                 userId,
-                LocalDateTime.now()
+                entryTime
         ));
         return new ParkingAccessResponse(
                 parking.parkingName(),
