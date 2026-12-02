@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
+@Builder(access = AccessLevel.PRIVATE)
 public class ActiveEntry {
 
     @Id
@@ -30,5 +30,14 @@ public class ActiveEntry {
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime scanTime;
+
+    public static ActiveEntry of(Long parkingId, Long readerId, Long userId, LocalDateTime scanTime) {
+        return ActiveEntry.builder()
+                .parkingId(parkingId)
+                .readerId(readerId)
+                .userId(userId)
+                .scanTime(scanTime)
+                .build();
+    }
 
 }
