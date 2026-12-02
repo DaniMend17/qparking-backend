@@ -1,11 +1,11 @@
 package com.github.danimend17.qparking.parking.internal.domain;
 
 import com.github.danimend17.qparking.shared.enums.CommissionRate;
-import com.github.danimend17.qparking.shared.enums.OperationDay;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.math.BigDecimal;
+import java.time.DayOfWeek;
 import java.time.LocalDateTime;
 import java.util.*;
 
@@ -94,7 +94,7 @@ public class Parking {
         newParkingSchedule.setParking(this);
     }
 
-    private Optional<ParkingSchedule> findParkingScheduleDay(OperationDay weekday) {
+    private Optional<ParkingSchedule> findParkingScheduleDay(DayOfWeek weekday) {
         for (ParkingSchedule parkingSchedule : parkingSchedule) {
             if (parkingSchedule.getWeekday() == weekday) {
                 return Optional.of(parkingSchedule);

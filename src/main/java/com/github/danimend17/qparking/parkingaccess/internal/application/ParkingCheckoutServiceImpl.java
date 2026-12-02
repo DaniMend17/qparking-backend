@@ -32,11 +32,11 @@ import java.time.LocalDateTime;
 class ParkingCheckoutServiceImpl implements ParkingCheckoutService {
 
     private final UserParkingService userParkingService;
-    private final UserService userService;
-    private final UserCreditService userCreditService;
     private final AccessReaderQueryService accessReaderQueryService;
+    private final UserService userService;
     private final ActiveEntryRepository activeEntryRepository;
     private final ParkingUserService parkingUserService;
+    private final UserCreditService userCreditService;
     private final ParkingTransactionService parkingTransactionService;
     private final UserParkingAccessHistoryService userParkingAccessHistoryService;
     private final ParkingCommissionCalculator parkingCommissionCalculator;

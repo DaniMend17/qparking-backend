@@ -1,9 +1,9 @@
 package com.github.danimend17.qparking.parking.internal.domain;
 
-import com.github.danimend17.qparking.shared.enums.OperationDay;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.DayOfWeek;
 import java.time.LocalTime;
 
 @Entity
@@ -21,7 +21,7 @@ public class ParkingSchedule {
 
     @Enumerated(EnumType.STRING)
     @Column(length = 10, nullable = false)
-    private OperationDay weekday;
+    private DayOfWeek weekday;
 
     @Column(nullable = false)
     private Boolean isOpen;
