@@ -29,7 +29,7 @@ import java.time.LocalDateTime;
 @Service
 @Transactional
 @RequiredArgsConstructor
-public class ParkingCheckoutServiceImpl implements ParkingCheckoutService {
+class ParkingCheckoutServiceImpl implements ParkingCheckoutService {
 
     private final UserParkingService userParkingService;
     private final UserService userService;

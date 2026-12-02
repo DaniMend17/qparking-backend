@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping(path = "parking-access")
 @RequiredArgsConstructor
-public class ParkingAccessController {
+class ParkingAccessController {
 
     private final PhoneNumberAccessService phoneNumberAccessService;
     private final ParkingCheckoutService parkingCheckoutService;

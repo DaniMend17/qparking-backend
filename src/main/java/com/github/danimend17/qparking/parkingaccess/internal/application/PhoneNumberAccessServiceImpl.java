@@ -20,7 +20,7 @@ import java.time.LocalDateTime;
 @Service
 @Transactional
 @RequiredArgsConstructor
-public class PhoneNumberAccessServiceImpl implements PhoneNumberAccessService {
+class PhoneNumberAccessServiceImpl implements PhoneNumberAccessService {
 
     private final ActiveEntryRepository activeEntryRepository;
     private final UserParkingService userParkingService;

@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice(basePackageClasses = ParkingAccessController.class)
-public class ParkingAccessExceptionHandler {
+class ParkingAccessExceptionHandler {
 
     @ExceptionHandler(ActiveParkingEntryNotFoundException.class)
     public ProblemDetail activeParkingEntryNotFoudHandler(ActiveParkingEntryNotFoundException e) {
