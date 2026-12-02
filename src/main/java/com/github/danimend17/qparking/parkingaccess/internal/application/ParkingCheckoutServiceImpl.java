@@ -10,6 +10,7 @@ import com.github.danimend17.qparking.parkingaccess.internal.ActiveEntryDto;
 import com.github.danimend17.qparking.parkingaccess.internal.ParkingCheckoutService;
 import com.github.danimend17.qparking.parkingaccess.internal.ParkingCheckoutResponse;
 import com.github.danimend17.qparking.parkingaccess.internal.PhoneNumberAccessRequest;
+import com.github.danimend17.qparking.parkingaccess.internal.domain.ActiveParkingEntryNotFoundException;
 import com.github.danimend17.qparking.parkingaccess.internal.domain.InvalidParkingAccessException;
 import com.github.danimend17.qparking.parkingaccess.internal.infrastructure.persistence.ActiveEntryRepository;
 import com.github.danimend17.qparking.parkingtransaction.ParkingTransactionDto;
@@ -42,19 +43,26 @@ public class ParkingCheckoutServiceImpl implements ParkingCheckoutService {
     private final ParkingUserService parkingUserService;
     private final ParkingTransactionService parkingTransactionService;
     private final UserParkingAccessHistoryService userParkingAccessHistoryService;
-    private final ParkingEntryQueryService parkingEntryQueryService;
 
     @Override
     public ParkingCheckoutResponse checkout(Long readerId, PhoneNumberAccessRequest phoneNumberRequest) {
         final ParkingDto parking = userParkingService.getUserParking();
+
         final AccessReaderDto exitReader = accessReaderQueryService.getParkingReader(readerId, parking.parkingId());
         if (exitReader.isEntry()) {
             throw new InvalidParkingAccessException("Parking exit is not allowed on an access reader.");
         }
+
         final UserDto user = userService.getUserByPhoneNumber(phoneNumberRequest.phoneNumber());
 
-        final ActiveEntryDto activeEntry = parkingEntryQueryService
-                .getUserActiveEntry(user.userId(), parking.parkingId());
+        final ActiveEntryDto activeEntry = activeEntryRepository
+                .findByUserIdAndParkingId(user.userId(), parking.parkingId())
+                .map(parkingEntry -> new ActiveEntryDto(
+                        parkingEntry.getActiveEntryId(),
+                        accessReaderQueryService.getParkingReaderName(parkingEntry.getReaderId()),
+                        parkingEntry.getScanTime()
+                ))
+                .orElseThrow(() -> new ActiveParkingEntryNotFoundException(user.userId(), parking.parkingId()));
 
         final Optional<ParkingUserSummaryDto> parkingUserSummary = parkingUserService
                 .getParkingUserSummary(user.userId(), parking.parkingId());
