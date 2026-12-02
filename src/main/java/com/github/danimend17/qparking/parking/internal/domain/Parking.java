@@ -62,6 +62,10 @@ public class Parking {
         if (Objects.isNull(updatedAt)) updatedAt = LocalDateTime.now();
     }
 
+    public void assignUser(Long userId) {
+        this.userId = userId;
+    }
+
     public void updateDetails(Parking parking) {
         if (Objects.isNull(parking)) return;
         this.setParkingName(parking.getParkingName());
@@ -74,7 +78,6 @@ public class Parking {
         if (Objects.isNull(parking.getParkingSchedule())) return;
         parking.getParkingSchedule().forEach(this::addOrUpdateParkingSchedule);
     }
-
 
     private void addOrUpdateParkingSchedule(ParkingSchedule parkingSchedule) {
         if (Objects.isNull(parkingSchedule)) return;
@@ -111,9 +114,12 @@ public class Parking {
         oldParkingSchedule.setClosingTime(newParkingSchedule.getClosingTime());
     }
 
-    public void assignUser(Long userId) {
-        this.userId = userId;
+    public boolean checkParkingSchedule(LocalDateTime dateTime) {
+        if (this.parkingSchedule == null || this.parkingSchedule.isEmpty()) return false;
+
+        for (ParkingSchedule schedule : this.parkingSchedule) {
+            if (schedule.isWithinRange(dateTime)) return true;
+        }
+        return false;
     }
-
-
 }
