@@ -1,12 +1,8 @@
 package com.github.danimend17.qparking.parking.internal.application;
 
-import com.github.danimend17.qparking.parking.ParkingAccessInfo;
-import com.github.danimend17.qparking.parking.ParkingDto;
-import com.github.danimend17.qparking.parking.UserParkingService;
-import com.github.danimend17.qparking.parking.ParkingNotFoundForUserException;
+import com.github.danimend17.qparking.parking.*;
 import com.github.danimend17.qparking.parking.internal.infrastructure.persistence.ParkingRepository;
 import com.github.danimend17.qparking.parking.internal.web.mapper.ParkingMapper;
-import com.github.danimend17.qparking.parkingrole.ParkingRoleNotFoundException;
 import com.github.danimend17.qparking.shared.identity.CurrentUserProvider;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -50,7 +46,7 @@ public class UserParkingServiceImpl implements UserParkingService {
                         parking.getHourlyRate(),
                         parking.getFlatRate()
                 ))
-                .orElseThrow(() -> new ParkingRoleNotFoundException(userId));
+                .orElseThrow(() -> new ParkingNotFoundForUserException(userId));
     }
 
     private Long getUserId() {
