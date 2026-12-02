@@ -9,8 +9,8 @@ import java.time.LocalDateTime;
 @Table(name = "active_parking_entries")
 @Getter
 @Setter
-@NoArgsConstructor
-@AllArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PROTECTED)
 @Builder(access = AccessLevel.PRIVATE)
 public class ActiveEntry {
 
