@@ -1,6 +1,5 @@
 package com.github.danimend17.qparking.parkingaccess.internal.web;
 
-import com.github.danimend17.qparking.parkingaccess.internal.*;
 import com.github.danimend17.qparking.parkingaccess.internal.application.ParkingCheckoutService;
 import com.github.danimend17.qparking.parkingaccess.internal.application.PhoneNumberAccessService;
 import jakarta.validation.Valid;
