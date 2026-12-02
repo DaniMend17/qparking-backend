@@ -52,9 +52,4 @@ public class PhoneNumberAccessServiceImpl implements PhoneNumberAccessService {
                 savedEntry.getScanTime()
         );
     }
-
-    @Override
-    public void registerParkingExit(Long readerId, PhoneNumberAccessRequest phoneNumberRequest) {
-
-    }
 }
