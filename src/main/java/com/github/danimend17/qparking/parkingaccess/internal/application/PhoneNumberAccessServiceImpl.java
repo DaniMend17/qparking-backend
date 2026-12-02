@@ -27,7 +27,6 @@ public class PhoneNumberAccessServiceImpl implements PhoneNumberAccessService {
     private final UserParkingService userParkingService;
     private final AccessReaderQueryService accessReaderQueryService;
     private final UserService userService;
-    private final ParkingEntryQueryService parkingEntryQueryService;
 
     @Override
     public ParkingAccessResponse registerParkingAccess(Long readerId, PhoneNumberAccessRequest phoneNumberRequest) {
@@ -38,16 +37,15 @@ public class PhoneNumberAccessServiceImpl implements PhoneNumberAccessService {
         }
         final Long userId = userService.getUserByPhoneNumber(phoneNumberRequest.phoneNumber()).userId();
 
-        if (parkingEntryQueryService.activeParkingEntryExists(userId, parking.parkingId())) {
+        if (activeEntryRepository.existsByUserIdAndParkingId(userId, parking.parkingId())) {
             throw new DuplicateActiveParkingEntryException(userId);
         }
-
-        final ActiveEntry savedEntry = activeEntryRepository.save(ActiveEntry.builder()
-                .readerId(entryReader.readerId())
-                .userId(userId)
-                .scanTime(LocalDateTime.now())
-                .build()
-        );
+        final ActiveEntry savedEntry = activeEntryRepository.save(ActiveEntry.of(
+                parking.parkingId(),
+                entryReader.readerId(),
+                userId,
+                LocalDateTime.now()
+        ));
         return new ParkingAccessResponse(
                 parking.parkingName(),
                 entryReader.accessName(),
