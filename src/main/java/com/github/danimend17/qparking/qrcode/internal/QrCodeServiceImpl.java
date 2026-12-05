@@ -1,5 +1,6 @@
 package com.github.danimend17.qparking.qrcode.internal;
 
+import com.github.danimend17.qparking.qrcode.QrCodeService;
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.WriterException;
 import com.google.zxing.client.j2se.MatrixToImageWriter;

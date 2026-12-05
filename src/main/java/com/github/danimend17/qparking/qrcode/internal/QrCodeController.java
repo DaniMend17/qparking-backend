@@ -1,5 +1,6 @@
 package com.github.danimend17.qparking.qrcode.internal;
 
+import com.github.danimend17.qparking.qrcode.QrCodeService;
 import com.google.zxing.WriterException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
@@ -14,7 +15,7 @@ import java.io.IOException;
 @RestController
 @RequestMapping(path = "qr-code")
 @RequiredArgsConstructor
-public class QrCodeController {
+class QrCodeController {
 
     private final QrCodeService qrCodeService;
 
