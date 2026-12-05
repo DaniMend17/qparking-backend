@@ -9,19 +9,19 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping(path = "access-qr-codes")
+@RequestMapping(path = "access-qr-code")
 @RequiredArgsConstructor
 class AccessQrCodeController {
 
     private final AccessQrCodeGeneratorService accessQrCodeGeneratorService;
 
-    @PostMapping(path = "generate")
+    @PostMapping
     public ResponseEntity<byte[]> generateAccessQrCode() {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(accessQrCodeGeneratorService.generateAccessQrCode());
     }
 
-    @DeleteMapping(path = "delete")
+    @DeleteMapping
     public ResponseEntity<?> deleteAccessQrCode() {
         accessQrCodeGeneratorService.deleteAccessQrCode();
         return ResponseEntity.noContent().build();
