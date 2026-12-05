@@ -1,5 +1,6 @@
 package com.github.danimend17.qparking;
 
+import com.github.danimend17.qparking.accessqrcode.AccessQrCodeNotFoundException;
 import com.github.danimend17.qparking.accessreader.ReaderNotFoundException;
 import com.github.danimend17.qparking.parking.ParkingNotFoundException;
 import com.github.danimend17.qparking.parking.ParkingNotFoundForUserException;
@@ -96,6 +97,13 @@ public class GlobalExceptionHandler {
         final ProblemDetail problemDetail =
                 ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
         problemDetail.setTitle("Qr code generator error");
+        return problemDetail;
+    }
+
+    @ExceptionHandler(AccessQrCodeNotFoundException.class)
+    public ProblemDetail accessQrCodeNotFoundHandler(AccessQrCodeNotFoundException e) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
+        problemDetail.setTitle("Access QR code not found error");
         return problemDetail;
     }
 
