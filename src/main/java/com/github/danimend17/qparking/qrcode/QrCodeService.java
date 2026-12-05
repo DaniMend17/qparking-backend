@@ -1,4 +1,4 @@
-package com.github.danimend17.qparking.qrcode.internal;
+package com.github.danimend17.qparking.qrcode;
 
 import com.google.zxing.WriterException;
 
