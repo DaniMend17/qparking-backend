@@ -4,6 +4,7 @@ import com.github.danimend17.qparking.accessreader.ReaderNotFoundException;
 import com.github.danimend17.qparking.parking.ParkingNotFoundException;
 import com.github.danimend17.qparking.parking.ParkingNotFoundForUserException;
 import com.github.danimend17.qparking.parkingrole.ParkingRoleNotFoundException;
+import com.github.danimend17.qparking.qrcode.QrCodeGeneratorException;
 import com.github.danimend17.qparking.role.RoleNameNotFoundException;
 import com.github.danimend17.qparking.role.RoleNotFoundException;
 import com.github.danimend17.qparking.user.InsufficientUserCreditException;
@@ -89,5 +90,14 @@ public class GlobalExceptionHandler {
         problemDetail.setTitle("Reader not found error");
         return problemDetail;
     }
+
+    @ExceptionHandler(QrCodeGeneratorException.class)
+    public ProblemDetail qrCodeGeneratorHandler(QrCodeGeneratorException e) {
+        final ProblemDetail problemDetail =
+                ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
+        problemDetail.setTitle("Qr code generator error");
+        return problemDetail;
+    }
+
 
 }
