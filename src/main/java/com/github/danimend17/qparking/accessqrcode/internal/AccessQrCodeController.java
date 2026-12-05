@@ -13,17 +13,17 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 class AccessQrCodeController {
 
-    private final AccessQrCodeGeneratorService accessQrCodeGeneratorService;
+    private final AccessQrCodeService accessQrCodeService;
 
     @PostMapping
     public ResponseEntity<byte[]> generateAccessQrCode() {
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(accessQrCodeGeneratorService.generateAccessQrCode());
+                .body(accessQrCodeService.generateAccessQrCode());
     }
 
     @DeleteMapping
     public ResponseEntity<?> deleteAccessQrCode() {
-        accessQrCodeGeneratorService.deleteAccessQrCode();
+        accessQrCodeService.deleteAccessQrCode();
         return ResponseEntity.noContent().build();
     }
 

@@ -12,7 +12,7 @@ import java.util.UUID;
 @Service
 @Transactional
 @RequiredArgsConstructor
-class AccessQrCodeGeneratorServiceImpl implements AccessQrCodeGeneratorService {
+class AccessQrCodeServiceImpl implements AccessQrCodeService {
 
     private final QrCodeService qrCodeService;
     private final CurrentUserProvider currentUserProvider;
