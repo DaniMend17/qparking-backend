@@ -1,5 +1,7 @@
 package com.github.danimend17.qparking.accessqrcode.internal;
 
+import com.github.danimend17.qparking.accessqrcode.AccessQrCodeNotFoundException;
+import com.github.danimend17.qparking.accessqrcode.AccessQrCodeService;
 import com.github.danimend17.qparking.qrcode.QrCodeService;
 import com.github.danimend17.qparking.shared.identity.CurrentUserProvider;
 import lombok.RequiredArgsConstructor;

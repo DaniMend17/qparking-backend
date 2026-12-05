@@ -1,5 +1,6 @@
 package com.github.danimend17.qparking.accessqrcode.internal;
 
+import com.github.danimend17.qparking.accessqrcode.AccessQrCodeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

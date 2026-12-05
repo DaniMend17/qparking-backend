@@ -1,4 +1,4 @@
-package com.github.danimend17.qparking.accessqrcode.internal;
+package com.github.danimend17.qparking.accessqrcode;
 
 public interface AccessQrCodeService {
 
