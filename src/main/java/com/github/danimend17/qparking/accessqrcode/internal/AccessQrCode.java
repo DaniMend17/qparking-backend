@@ -3,7 +3,7 @@ package com.github.danimend17.qparking.accessqrcode.internal;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.UUID;
 
 @Entity
@@ -24,16 +24,16 @@ public class AccessQrCode {
     @Column(nullable = false)
     private UUID accessUuid;
 
-    @Column(nullable = false)
-    private Boolean isActive;
+    @Column(nullable = false, updatable = false)
+    private LocalTime createdAt;
 
     @Column(nullable = false, updatable = false)
-    private LocalDateTime createdAt;
+    private LocalTime expiresAt;
 
     @PrePersist
     public void prePersist() {
-        if (isActive == null) isActive = true;
-        if (createdAt == null) createdAt = LocalDateTime.now();
+        if (createdAt == null) createdAt = LocalTime.now();
+        expiresAt = createdAt.plusSeconds(180);
     }
 
     public static AccessQrCode of(Long userId, UUID accessUuid) {
