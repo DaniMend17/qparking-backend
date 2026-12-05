@@ -1,16 +1,12 @@
 package com.github.danimend17.qparking.qrcode.internal;
 
+import com.github.danimend17.qparking.qrcode.QrCodeRequest;
 import com.github.danimend17.qparking.qrcode.QrCodeService;
-import com.google.zxing.WriterException;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-
-import java.io.IOException;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping(path = "qr-code")
@@ -19,10 +15,12 @@ class QrCodeController {
 
     private final QrCodeService qrCodeService;
 
-    @GetMapping(path = "generate", produces = MediaType.IMAGE_PNG_VALUE)
-    public ResponseEntity<byte[]> generateQrCode(@RequestParam String text) throws IOException, WriterException {
-        byte[] code = qrCodeService.generateQrCode(text);
-        return ResponseEntity.ok(code);
+    @PostMapping(path = "generate", produces = MediaType.IMAGE_PNG_VALUE)
+    public ResponseEntity<byte[]> generateQrCode(@Valid @RequestBody QrCodeRequest request) {
+        byte[] code = qrCodeService.generateQrCode(request.uuidCode());
+        return ResponseEntity.ok()
+                .contentType(MediaType.IMAGE_PNG)
+                .body(code);
     }
 
 }
