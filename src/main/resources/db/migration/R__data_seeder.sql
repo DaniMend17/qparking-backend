@@ -33,6 +33,11 @@ VALUES (1, 1, 'Galerias metepec', 'HOURLY',
         NULL, 53.23, 567890, -567890,
         CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
+INSERT INTO parking_schedules(parking_schedule_id, parking_id, weekday, is_open, opening_time, closing_time)
+VALUES (1, 2, 'MONDAY', true, '08:00:00', '19:00:00'),
+       (2, 2, 'FRIDAY', true, '08:00:00', '19:00:00'),
+       (3, 2, 'SATURDAY', true, '08:00:00', '19:00:00');
+
 INSERT INTO parking_roles(parking_role_id, parking_id, parking_role_name,
                           commission_period, commission_value, created_at, updated_at)
 VALUES (1, 1, 'Proveedor Sigma alimentos',
