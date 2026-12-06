@@ -37,7 +37,7 @@ public class AccessQrCode {
     }
 
     private LocalTime calculateExpirationTime(LocalTime createdAt) {
-        return createdAt.plusSeconds(10);
+        return createdAt.plusSeconds(180);
     }
 
     public static AccessQrCode of(Long userId, UUID accessUuid) {
