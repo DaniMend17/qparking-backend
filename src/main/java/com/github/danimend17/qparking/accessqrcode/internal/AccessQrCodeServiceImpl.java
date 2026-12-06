@@ -23,13 +23,17 @@ class AccessQrCodeServiceImpl implements AccessQrCodeService {
     @Override
     public byte[] generateAccessQrCode() {
         final long userId = currentUserProvider.getUserId();
-        accessQrCodeRepository.findByUserId(userId)
-                .filter(accessQrCode -> LocalTime.now().isBefore(accessQrCode.getExpiresAt()))
-                .ifPresent(accessQrCode -> {
-                    throw new DuplicateAccessQrCodeException(userId);
-                });
-        final AccessQrCode savedAccessQrCode = accessQrCodeRepository.save(AccessQrCode.of(userId, UUID.randomUUID()));
-        return qrCodeService.generateQrCode(savedAccessQrCode.getAccessQrCodeId().toString());
+        final UUID accessUuid = UUID.randomUUID();
+        final LocalTime now = LocalTime.now();
+
+        AccessQrCode accessQrCode = accessQrCodeRepository.findByUserId(userId)
+                .orElseGet(() -> AccessQrCode.of(userId, accessUuid));
+
+        if (accessQrCode.isActive(now)) throw new DuplicateAccessQrCodeException(userId);
+        if (accessQrCode.isExpired(now)) accessQrCode.updateAccessQrCode(accessUuid);
+
+        AccessQrCode save = accessQrCodeRepository.save(accessQrCode);
+        return qrCodeService.generateQrCode(accessUuid.toString());
     }
 
     @Override
