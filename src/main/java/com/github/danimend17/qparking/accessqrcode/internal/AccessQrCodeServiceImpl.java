@@ -32,7 +32,7 @@ class AccessQrCodeServiceImpl implements AccessQrCodeService {
         if (accessQrCode.isActive(now)) throw new DuplicateAccessQrCodeException(userId);
         if (accessQrCode.isExpired(now)) accessQrCode.updateAccessQrCode(accessUuid);
 
-        AccessQrCode save = accessQrCodeRepository.save(accessQrCode);
+        accessQrCodeRepository.save(accessQrCode);
         return qrCodeService.generateQrCode(accessUuid.toString());
     }
 
