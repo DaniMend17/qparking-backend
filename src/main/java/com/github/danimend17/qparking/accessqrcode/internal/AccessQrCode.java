@@ -24,16 +24,20 @@ public class AccessQrCode {
     @Column(nullable = false)
     private UUID accessUuid;
 
-    @Column(nullable = false, updatable = false)
+    @Column(nullable = false)
     private LocalTime createdAt;
 
-    @Column(nullable = false, updatable = false)
+    @Column(nullable = false)
     private LocalTime expiresAt;
 
     @PrePersist
     public void prePersist() {
         if (createdAt == null) createdAt = LocalTime.now();
-        expiresAt = createdAt.plusSeconds(180);
+        expiresAt = calculateExpirationTime(this.createdAt);
+    }
+
+    private LocalTime calculateExpirationTime(LocalTime createdAt) {
+        return createdAt.plusSeconds(10);
     }
 
     public static AccessQrCode of(Long userId, UUID accessUuid) {
@@ -41,5 +45,19 @@ public class AccessQrCode {
                 .userId(userId)
                 .accessUuid(accessUuid)
                 .build();
+    }
+
+    public boolean isActive(LocalTime now) {
+        return accessQrCodeId != null && expiresAt.isAfter(now);
+    }
+
+    public boolean isExpired(LocalTime now) {
+        return accessQrCodeId != null && expiresAt.isBefore(now);
+    }
+
+    public void updateAccessQrCode(UUID accessUuid) {
+        this.accessUuid = accessUuid;
+        this.createdAt = LocalTime.now();
+        this.expiresAt = calculateExpirationTime(this.createdAt);
     }
 }
